@@ -17,6 +17,7 @@
 -->
 <script>
 const CONFIG = {
+  temporada: true,   // decoración automática con todas las fechas de España e internacionales. Pon false para quitarla
   marca: "Video que capta clientes",
   logo: "logo.png",              // tu logo VQC (archivo en la misma carpeta)
   tuNombre: "René Soler",
@@ -204,6 +205,28 @@ dialog::backdrop{background:rgba(10,10,10,.7);backdrop-filter:blur(4px)}
 </head>
 <body>
 <div id="app"></div>
+<!-- ===== INTRO: logo animado al entrar (una vez por visita). Para quitarlo, borra este bloque ===== -->
+<div id="intro" aria-hidden="true"><video id="introV" src="logo-animado.mp4" poster="logo-animado.jpg" muted playsinline autoplay preload="auto"></video><button type="button" id="introX">Saltar ›</button></div>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#0A0A0A;display:grid;place-items:center;transition:opacity .6s ease}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0A0A0A}
+#intro.out{opacity:0;pointer-events:none}
+#introX{position:absolute;right:16px;bottom:24px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a3d42;background:rgba(10,10,10,.6);color:#C9CDD2;font:600 14px system-ui,sans-serif;cursor:pointer}
+</style>
+<script>
+(function(){var el=document.getElementById("intro"),v=document.getElementById("introV"),visto=false;
+ try{visto=sessionStorage.getItem("vqc-intro")==="1"}catch(e){}
+ if(visto||matchMedia("(prefers-reduced-motion: reduce)").matches){el.remove();return}
+ try{sessionStorage.setItem("vqc-intro","1")}catch(e){}
+ var done=false;function fin(){if(done)return;done=true;el.classList.add("out");setTimeout(function(){el.remove()},650)}
+ document.getElementById("introX").onclick=fin;
+ v.addEventListener("timeupdate",function(){if(v.currentTime>=4.6)fin()});v.addEventListener("ended",fin);v.addEventListener("error",fin);
+ var pr=v.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(fin,1200)});
+ setTimeout(fin,7000);
+})();
+</script>
+<!-- ===== FIN INTRO ===== -->
+
 <script>
 const C=CONFIG,e=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const st=document.documentElement.style;st.setProperty("--t",C.colorTinta);st.setProperty("--a",C.colorAcento);st.setProperty("--b",C.colorFondo);
@@ -233,7 +256,7 @@ document.getElementById("app").innerHTML=`
 <div class="heroWrap dark"><div class="w hero">
  <div class="rv">
   <img class="hlogo" src="${e(C.logo)}" alt="VQC">
-  <p class="eb">${e(C.marca)} · ${e(city())}</p>
+  <p class="eb">${L("Tu fábrica de clientes","Your customer factory")} · ${e(city())}</p>
   <h1>${L("Vídeos que <em>traen clientes</em> a tu negocio.","Videos that <em>bring customers</em> to your business.")}</h1>
   <p class="sub">${L("Reels, fotos, miniaturas y página web para negocios de barrio. Yo voy a tu local, grabo, edito y publico. Tú sigues atendiendo a tus clientes.","Reels, photos, thumbnails and websites for local businesses. I edit and post everything for you, so you can keep serving your customers.")}</p>
   <div class="ctas"><button type="button" class="btn ac js-gift">${gift}</button><a class="lnk" href="#precios">${L("Ver precios","See pricing")}</a></div>
@@ -345,5 +368,109 @@ render();
 const ld={"@context":"https://schema.org","@type":"ProfessionalService",name:C.marca,email:C.email,sameAs:[C.instagram&&"https://instagram.com/"+C.instagram,C.tiktok&&"https://tiktok.com/@"+C.tiktok].filter(Boolean),telephone:C.telefono,areaServed:[C.ciudad,"España","United States","Canada","Australia"],url:location.href.split("?")[0]};
 const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
 </script>
+<!-- ===== MODO TEMPORADA: fechas de España e internacionales =====
+     La web mira la fecha sola y se decora (Navidad, Reyes, Rebajas, San Valentín, Carnaval, Día de la Mujer,
+     Día del Padre, Semana Santa, Día de la Madre, San Juan, verano, vuelta al cole, Día de Extremadura,
+     Hispanidad, Halloween, Black Friday… y en inglés Easter, 4th of July, Thanksgiving, etc.).
+     Para quitarlo: en CONFIG pon  temporada: false
+     Para cambiar el mensaje de una fecha: en CONFIG añade  temporadaTextos: { navidad: "Tu texto" }
+     Para ver una fecha sin esperar: añade al final de la dirección  ?temporada=halloween  -->
+<style>
+.tmp-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.tmp-fx i{position:absolute;top:-40px;font-style:normal;line-height:1;opacity:.5;transition:opacity .12s;text-shadow:0 0 3px rgba(0,0,0,.35);animation:tmpFall linear infinite;will-change:transform}
+@keyframes tmpFall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
+.tmp-bar{position:fixed;left:16px;bottom:16px;z-index:61;max-width:min(460px,calc(100vw - 100px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;border-radius:16px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;animation:tmpIn .5s ease both}
+.tmp-bar b{font-size:20px;line-height:1}
+.tmp-bar button{flex:0 0 36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:inherit;font-size:20px;cursor:pointer}
+@keyframes tmpIn{from{opacity:0;transform:translateY(20px)}}
+.tmp-gar{position:fixed;left:0;right:0;top:0;height:40px;z-index:40;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='54'%3E%3Cpath d='M0 10 Q30 34 60 10 T120 10' fill='none' stroke='%231d5c3a' stroke-width='3'/%3E%3C/svg%3E") repeat-x 0 0}
+.tmp-gar span{position:absolute;width:7px;height:10px;border-radius:50% 50% 45% 45%;animation:tmpTw 2.8s ease-in-out infinite}
+.tmp-gar span::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:2px;background:#2b3a33}
+.tmp-gar.h{background:none}.tmp-gar.h span{background:none!important;box-shadow:none!important;width:auto;height:auto;font-size:11px;line-height:1;color:#ff4d8d;opacity:.8;text-shadow:none;animation:tmpBeat 2.4s ease-in-out infinite}.tmp-gar.h span::before{display:none}
+@keyframes tmpBeat{40%{transform:scale(1.1)}}
+.tmp-fx.up i{top:auto;bottom:-40px;animation-name:tmpUp}
+@keyframes tmpUp{to{transform:translate3d(var(--dx),-110vh,0) rotate(var(--r))}}
+.tmp-gar.b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 4 Q30 20 60 4 T120 4' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0}.tmp-gar.b span{width:12px;height:15px;opacity:.75;border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:none!important;animation:tmpSw 2.4s ease-in-out infinite;transform-origin:50% 0}.tmp-gar.b span::before{display:none}
+@keyframes tmpSw{50%{transform:rotate(3deg)}}
+@keyframes tmpTw{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tmp-fx{display:none}.tmp-bar{animation:none}.tmp-gar span{animation:none}}
+</style>
+<script>
+(function(){
+  var C=window.CONFIG||{};if(C.temporada===false)return;
+  var now=new Date(),Y=now.getFullYear(),q=new URLSearchParams(location.search).get("temporada");
+  var hoy=new Date(Y,now.getMonth(),now.getDate());
+  function d(m,dia){return new Date(Y,m-1,dia)}
+  function mas(f,n){return new Date(f.getFullYear(),f.getMonth(),f.getDate()+n)}
+  function nDia(m,wd,n){var x=new Date(Y,m-1,1);while(x.getDay()!==wd)x.setDate(x.getDate()+1);x.setDate(x.getDate()+7*(n-1));return x}
+  function pascua(y){var a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+  function en_(a,b){return hoy>=a&&hoy<=b}
+  var P=pascua(Y),carn=mas(P,-47),madreES=nDia(5,0,1),madreUS=nDia(5,0,2),padreUS=nDia(6,0,3),thanks=nDia(11,4,4),bf=mas(thanks,1),cyber=mas(thanks,4);
+  var en=(document.documentElement.lang||"").indexOf("en")===0,L=en?"en":"es";
+  // Orden = prioridad. solo:"es" → solo en la web en español; solo:"en" → solo en inglés.
+  var T=[
+    {k:"nochevieja",gar:1,ok:en_(d(12,29),d(12,31)),fx:["✨","🥂","🎉","🎊"],ico:"🥂",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo! Gracias por confiar en nosotros",en:"Happy New Year! Thanks for trusting us"},
+    {k:"anonuevo",gar:1,ok:en_(d(1,1),d(1,1)),fx:["✨","🎉","🎊"],ico:"🎉",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo!",en:"Happy New Year!"},
+    {k:"reyes",gar:1,solo:"es",ok:en_(d(1,2),d(1,6)),fx:["⭐","✨","👑","🎁"],ico:"👑",bg:"#3b1f6b",fg:"#ffd76a",es:"¡Felices Reyes! Aún llegas a tiempo para un regalo",en:""},
+    {k:"navidad",gar:1,ok:en_(d(12,1),d(12,28))||(L==="en"&&en_(d(1,2),d(1,6))),fx:["❄","❅","❆"],c:"#fff",ico:"🎄",bg:"#0f5132",fg:"#fff",es:"¡Felices fiestas! Reserva ya tu cita para Navidad",en:"Happy holidays! Book your holiday appointment now"},
+    {k:"rebajas",gar:3,gc:["#c8102e","#fff","#c8102e","#111"],solo:"es",ok:en_(d(1,7),d(1,31)),fx:["🏷️","🛍️"],ico:"🏷️",bg:"#c8102e",fg:"#fff",es:"¡Rebajas de enero! Pregunta por nuestras ofertas",en:""},
+    {k:"valentin",gar:2,up:1,ok:en_(d(2,7),d(2,14)),fx:["❤","💕","💖","🌹","✨","💗"],ico:"💘",bg:"#b0124e",fg:"#fff",es:"San Valentín: regala algo especial",en:"Valentine's Day: give something special"},
+    {k:"carnaval",gar:3,gc:["#e11d48","#f59e0b","#10b981","#3b82f6","#a855f7"],solo:"es",ok:en_(mas(carn,-5),carn),fx:["🎭","🎊","✨","🎉"],ico:"🎭",bg:"#5b2a86",fg:"#fff",es:"¡Feliz Carnaval!",en:""},
+    {k:"mujer",gar:3,gc:["#7e22ce","#c084fc","#fff"],ok:en_(d(3,6),d(3,8)),fx:["💜","✨","🌷"],up:1,ico:"💜",bg:"#6a1b9a",fg:"#fff",es:"8M · Feliz Día Internacional de la Mujer",en:"Happy International Women's Day"},
+    {k:"patricio",gar:3,gc:["#0b7a3b","#22c55e","#fff"],solo:"en",ok:en_(d(3,15),d(3,17)),fx:["☘","🍀","🌈"],ico:"☘️",bg:"#0b7a3b",fg:"#fff",es:"",en:"Happy St. Patrick's Day!"},
+    {k:"padre",gar:3,gc:["#1e3a8a","#60a5fa","#fff"],solo:"es",ok:en_(d(3,12),d(3,19)),fx:["👔","⭐","💙","🎁"],up:1,ico:"👔",bg:"#1f3a5f",fg:"#fff",es:"¡Felicidades, papá! Feliz Día del Padre 💙",en:""},
+    {k:"semanasanta",solo:"es",ok:en_(mas(P,-7),mas(P,1)),fx:["🕊️"],ico:"🕊️",bg:"#f3ead8",fg:"#3b2f1e",es:"Feliz Semana Santa. Consulta nuestro horario de estos días",en:""},
+    {k:"pascua",gar:3,gc:["#fde68a","#a7f3d0","#fbcfe8","#bfdbfe"],solo:"en",ok:en_(mas(P,-6),P),fx:["🐣","🌷","🥚","🐰"],ico:"🐣",bg:"#fff4c2",fg:"#5a4300",es:"",en:"Happy Easter!"},
+    {k:"libro",gar:3,gc:["#7a1f2b","#f59e0b","#fff"],ok:en_(d(4,21),d(4,23)),fx:["📚","📖","🌹"],ico:"📚",bg:"#7a1f2b",fg:"#fff",es:"23 de abril, Feliz Día del Libro",en:"April 23, World Book Day"},
+    {k:"trabajo",solo:"es",ok:en_(d(5,1),d(5,1)),fx:null,ico:"🛠️",bg:"#b91c1c",fg:"#fff",es:"Feliz Día del Trabajo",en:""},
+    {k:"madre",gar:2,up:1,ok:L==="es"?en_(mas(madreES,-7),madreES):en_(mas(madreUS,-7),madreUS),fx:["🌸","🌷","🌼","💐","💕"],ico:"💐",bg:"#fde2ec",fg:"#6b1238",es:"¡Felicidades, mamá! Feliz Día de la Madre 💐",en:"Happy Mother's Day, mom! 💐"},
+    {k:"padreus",gar:3,gc:["#1e3a8a","#60a5fa","#fff"],solo:"en",ok:en_(mas(padreUS,-7),padreUS),fx:["👔","⭐","💙"],up:1,ico:"👔",bg:"#1f3a5f",fg:"#fff",es:"",en:"Happy Father's Day, dad! 💙"},
+    {k:"infancia",gar:3,gc:["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"],ok:en_(d(6,1),d(6,1))||en_(d(11,20),d(11,20)),fx:["🎈","🧸","🎨","⭐"],up:1,ico:"🎈",bg:"#2563eb",fg:"#fff",es:"¡Feliz Día de los Niños! 🎈",en:"Happy Children's Day! 🎈"},
+    {k:"sanjuan",gar:1,solo:"es",ok:en_(d(6,22),d(6,24)),fx:["✨","🔥","⭐"],up:1,ico:"🔥",bg:"#7a1f00",fg:"#ffd76a",es:"¡Feliz noche de San Juan!",en:""},
+    {k:"julio4",gar:3,gc:["#b91c1c","#fff","#1e3a8a"],solo:"en",ok:en_(d(7,1),d(7,4)),fx:["🎆","⭐","🎇"],ico:"🎆",bg:"#0a3161",fg:"#fff",es:"",en:"Happy 4th of July!"},
+    {k:"perro",ok:en_(d(7,21),d(7,21)),fx:["🐶","🦴","🐾"],ico:"🐶",bg:"#92400e",fg:"#fff",es:"¡Feliz Día Internacional del Perro! 🐾",en:"Happy International Dog Day! 🐾"},
+    {k:"abuelos",gar:3,gc:["#f59e0b","#fde68a","#fff"],solo:"es",ok:en_(d(7,26),d(7,26)),fx:["💛","🌻"],up:1,ico:"👵",bg:"#f59e0b",fg:"#3b2a00",es:"¡Feliz Día de los Abuelos! 💛",en:""},
+    {k:"gato",ok:en_(d(8,8),d(8,8)),fx:["🐱","🐾","🧶"],ico:"🐱",bg:"#4c1d95",fg:"#fff",es:"¡Feliz Día Internacional del Gato! 🐾",en:"Happy International Cat Day! 🐾"},
+    {k:"verano",gar:3,gc:["#f59e0b","#06b6d4","#fde047","#fb7185"],ok:en_(d(6,21),d(7,10)),fx:["☀️","🌴","🍉","🏖️"],ico:"☀️",bg:"#ffd23f",fg:"#3b2a00",es:"¡Feliz verano! Te esperamos",en:"Happy summer! See you soon"},
+    {k:"cole",gar:3,gc:["#ef4444","#f59e0b","#3b82f6","#22c55e"],ok:en_(d(9,1),d(9,7)),fx:["✏️","📚","🍎","🎒"],ico:"✏️",bg:"#1d4ed8",fg:"#fff",es:"Vuelta al cole: empieza el curso con nosotros",en:"Back to school: start the season with us"},
+    {k:"extremadura",gar:3,gc:["#0b6b3a","#fff","#111"],solo:"es",ok:en_(d(9,6),d(9,8)),fx:["💚","✨"],up:1,ico:"💚",bg:"#0b6b3a",fg:"#fff",es:"¡Feliz Día de Extremadura!",en:""},
+    {k:"hispanidad",gar:3,gc:["#aa151b","#f1bf00"],solo:"es",ok:en_(d(10,10),d(10,12)),fx:null,ico:"🇪🇸",bg:"#aa151b",fg:"#f1bf00",es:"Feliz Día de la Hispanidad",en:""},
+    {k:"halloween",gar:3,gc:["#f97316","#111","#7c3aed"],ok:en_(d(10,24),d(10,31)),fx:["🎃","🦇","🍂","👻"],ico:"🎃",bg:"#1b1b1b",fg:"#ff9f1c",es:"¡Feliz Halloween!",en:"Happy Halloween!"},
+    {k:"thanksgiving",gar:3,gc:["#b45309","#f59e0b","#7c2d12"],solo:"en",ok:en_(mas(thanks,-3),thanks),fx:["🍂","🍁","🥧"],ico:"🦃",bg:"#7c3a10",fg:"#fff",es:"",en:"Happy Thanksgiving!"},
+    {k:"blackfriday",gar:3,gc:["#111","#fff","#111","#00F2B8"],ok:en_(mas(bf,-4),cyber),fx:["🏷️","💸","🛍️"],ico:"🖤",bg:"#000",fg:"#fff",es:"Black Friday: pregunta por nuestras ofertas",en:"Black Friday: ask about our deals"}
+  ];
+  var t=null,i;
+  if(q){for(i=0;i<T.length;i++)if(T[i].k===q){t=T[i];break}}
+  if(!t){for(i=0;i<T.length;i++){var x=T[i];if(x.ok&&(!x.solo||x.solo===L)){t=x;break}}}
+  if(!t)return;
+  var txt=(C.temporadaTextos&&C.temporadaTextos[t.k])||t[L]||t.es||t.en;
+  function go(){
+    if(t.gar){var gw=document.createElement("div");gw.className="tmp-gar"+(t.gar===2?" h":t.gar===3?" b":"");gw.setAttribute("aria-hidden","true");var cols=["#ff3b3b","#ffd23f","#22c55e","#3b82f6","#ff8a3d","#00F2B8"];
+      for(var gx=15,gi=0;gx<innerWidth+60;gx+=30,gi++){var bu=document.createElement("span"),ph=(gx%120)/120,yy=4+16*Math.sin(Math.PI*((gx%60)/60));var c=(t.gc||cols)[gi%(t.gc||cols).length];if(t.gar===3){yy=yy*.55-4}
+        if(t.gar===2){bu.textContent=["❤","💕","❤","💖"][gi%4];gx+=6;yy=yy*.6-3}bu.style.left=(gx-6)+"px";bu.style.top=(yy-2)+"px";bu.style.background=c;bu.style.boxShadow="0 0 5px 1px "+c;bu.style.opacity=".85";bu.style.animationDelay=(-(gi%5)*.32)+"s";gw.appendChild(bu)}
+      document.body.appendChild(gw)}
+    if(t.fx){var fx=document.createElement("div");fx.className="tmp-fx"+(t.up?" up":"");fx.setAttribute("aria-hidden","true");
+      var n=innerWidth<600?7:12;for(var j=0;j<n;j++){var s=document.createElement("i");s.textContent=t.fx[j%t.fx.length];if(t.c)s.style.color=t.c;
+        s.style.left=Math.random()*100+"%";s.style.fontSize=(10+Math.random()*9)+"px";s.style.animationDuration=(16+Math.random()*12)+"s";s.style.animationDelay=(-Math.random()*26)+"s";
+        s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.setProperty("--r",(Math.random()*360-180)+"deg");fx.appendChild(s)}
+      document.body.appendChild(fx);
+      // Los efectos pasan "por detrás" de las letras: se apagan al cruzar un texto, para que todo se lea bien
+      var TX=/^(P|H1|H2|H3|H4|H5|SPAN|A|LI|BUTTON|LABEL|SUMMARY|B|STRONG|EM|I|SMALL|IMG|INPUT|SELECT|TEXTAREA|SVG|PATH|VIDEO)$/,fr=0,ps=fx.children;
+      function esTxt(el){if(!el||el===document.body||el===document.documentElement)return false;if(TX.test(el.tagName.toUpperCase()))return true;
+        for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&/\S/.test(n.nodeValue))return true;return false}
+      (function loop(){if(++fr%2===0){for(var q=0;q<ps.length;q++){var r=ps[q].getBoundingClientRect(),on=false,pts=[[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]];
+        if(r.bottom>0&&r.top<innerHeight){for(var z=0;z<pts.length&&!on;z++)on=esTxt(document.elementFromPoint(r.left+r.width*pts[z][0],r.top+r.height*pts[z][1]))}
+        ps[q].style.opacity=on?"0":""}}requestAnimationFrame(loop)})()}
+    var cerrada=false;try{cerrada=sessionStorage.getItem("tmp-"+t.k)==="1"}catch(e){}
+    if(!cerrada){var b=document.createElement("div");b.className="tmp-bar";b.setAttribute("role","status");b.style.background=t.bg;b.style.color=t.fg;
+      var ic=document.createElement("b");ic.textContent=t.ico;var sp=document.createElement("span");sp.textContent=txt;
+      var xb=document.createElement("button");xb.type="button";xb.setAttribute("aria-label",en?"Close":"Cerrar");xb.textContent="×";
+      xb.onclick=function(){b.remove();try{sessionStorage.setItem("tmp-"+t.k,"1")}catch(e){}};
+      b.appendChild(ic);b.appendChild(sp);b.appendChild(xb);document.body.appendChild(b)}
+  }
+  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<!-- ===== FIN MODO TEMPORADA ===== -->
 </body>
 </html>
