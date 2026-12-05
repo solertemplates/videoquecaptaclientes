@@ -32,18 +32,22 @@ const CONFIG = {
   colorFondo:  "#FFFFFF",
 
   sectores: ["Barberías","Peluquerías","Salones de uñas","Clínicas veterinarias","Centros de estética","Cafeterías","Talleres","Y más negocios de barrio"],
+  sectoresEN: ["Barbershops","Hair salons","Nail salons","Vet clinics","Beauty centers","Coffee shops","Auto repair shops","And more local businesses"],
 
   // Precios por semana, sin IVA
   paquetes: [
-    { nombre:"Básico",   precio:30, reels:2, fotos:2, nota:"Para empezar a tener presencia" },
-    { nombre:"Estándar", precio:40, reels:3, fotos:3, nota:"Recomendado", destacado:true },
-    { nombre:"Pro",      precio:50, reels:4, fotos:4, nota:"Para crecer rápido" },
+    { nombre:"Básico",   precio:30, reels:2, fotos:2, nota:"Para empezar a tener presencia", nombreEN:"Basic", notaEN:"To start being seen" },
+    { nombre:"Estándar", precio:40, reels:3, fotos:3, nota:"Recomendado", destacado:true, nombreEN:"Standard", notaEN:"Recommended" },
+    { nombre:"Pro",      precio:50, reels:4, fotos:4, nota:"Para crecer rápido", nombreEN:"Pro", notaEN:"To grow fast" },
   ],
   web:    { crear:150, semana:10 },
   google: { crear:60 },
   iva: 21,
+  // Versión en inglés (EEUU, Canadá, Australia): precios en dólares, el doble y sin IVA
+  extranjero: { multiplicador: 2 },
 
   oferta: "Tu primer reel, gratis",
+  citas: "https://calendar.app.google/oZDMzStiBDjH1AW96",   // tu agenda de Google Calendar
 };
 </script>
 <style>
@@ -158,6 +162,44 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  .final{grid-template-columns:1fr}
 }
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+dialog{margin:auto;border:0;border-radius:24px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:#fff;color:var(--t);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,10,10,.7);backdrop-filter:blur(4px)}
+.fm{padding:28px;display:grid;gap:14px}
+.fm h3{font-size:28px}.fm h3 em{font-style:normal;color:var(--a2)}.fm .sub{font-size:15px;margin-top:-6px}
+.fm label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.fm input,.fm select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid #d4d7db;border-radius:12px;background:#fff;color:var(--t);width:100%}
+.fm input:focus,.fm select:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 35%,transparent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{font:inherit;font-weight:700;font-size:15px;padding:14px 10px;border-radius:14px;border:1.5px solid #d4d7db;background:#fff;color:var(--t);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff;border-color:var(--t)}
+.seg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fm .cal{display:flex;gap:8px;align-items:center;text-decoration:none}
+.fm .send{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700;width:100%}
+.fm .x{justify-self:end;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--m);margin:-12px -8px -10px 0;width:44px;height:44px}
+.fm .err{color:#b42318;font-size:14px;min-height:1em}
+.fm .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--m);line-height:1.45}
+.lg{display:inline-flex;border:1px solid #3a3d42;border-radius:999px;padding:3px;gap:2px}
+.lg button{font:700 13px Manrope,sans-serif;color:#B8BCC2;background:none;border:0;border-radius:999px;min-width:44px;min-height:34px;cursor:pointer}
+.lg button[aria-pressed=true]{background:var(--a);color:var(--t)}
+.js-gift{border:0;cursor:pointer;font:inherit;font-weight:700}
+.fm .chk input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:var(--a2)}
+.up{display:grid;place-items:center;gap:6px;text-align:center;border:2px dashed #c9cdd2;border-radius:16px;padding:22px 14px;cursor:pointer;font-weight:700}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.up small{font-weight:500;color:var(--m)}
+.rec{display:inline-block;background:var(--a);color:var(--t);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--a);color:var(--t);font-size:28px;font-weight:800}
+.stp{display:grid;gap:8px;color:var(--m);font-size:15px;padding-left:20px}
+
+/* lectura más suave */
+.dark .sub,.ex p,.fine{color:#C9CDD2}
+.iva{opacity:1;color:#C9CDD2}.plan.hl .iva{color:#4A4F55}
+.dark .plan li{color:#E8EAEC}.dark .plan.hl li{color:var(--t)}
+.plan.hl{background:#fff;color:var(--t);border:2px solid var(--a);box-shadow:0 30px 60px -30px rgba(0,242,184,.45)}
+.plan.hl .nt{color:var(--a2)}.plan.hl li::before{color:var(--a2)}
+.plan.hl .btn{background:var(--t);color:#fff}.plan.hl .btn:hover{background:var(--a);color:var(--t)}
+.heroWrap .sub{color:#D3D6DA}
+.gift{color:#E8EAEC}
 </style>
 </head>
 <body>
@@ -166,74 +208,142 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 const C=CONFIG,e=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const st=document.documentElement.style;st.setProperty("--t",C.colorTinta);st.setProperty("--a",C.colorAcento);st.setProperty("--b",C.colorFondo);
 const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
-const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
-const con=n=>eur(Math.round(n*(1+C.iva/100)*100)/100);
-document.title=`${C.marca} · Redes sociales y web para negocios de ${C.ciudad}`;
-document.querySelector('meta[name=description]').content=`Reels, fotos, página web y ficha de Google para negocios de ${C.ciudad}. Desde ${C.paquetes[0].precio} € a la semana. ${C.oferta}.`;
+let lang=(new URLSearchParams(location.search).get("lang"))||(()=>{try{return localStorage.getItem("vqc-lang")}catch(_){return null}})()||"es";
+if(lang!=="en")lang="es";
+const L=(es,en)=>lang==="en"?en:es;
+const isEN=()=>lang==="en";
+// Precios: en inglés (EEUU, Canadá, Australia) se muestran en dólares, el doble y sin IVA
+const money=n=>isEN()?"$"+(n*C.extranjero.multiplicador).toLocaleString("en-US"):n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
+const con=n=>(Math.round(n*(1+C.iva/100)*100)/100).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const ivaTxt=(n)=>isEN()?"":` + ${C.iva} % IVA`;
+const T=(o)=>isEN()&&o.en!=null?o.en:o.es;
+const city=()=>isEN()?"USA · Canada · Australia":C.ciudad;
+const PH='<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>';
+const SECT=C.sectores.map((s,i)=>({es:s,en:C.sectoresEN[i]}));
+function render(){
+document.documentElement.lang=lang;
+document.title=L(`${C.marca} · Redes sociales y web para negocios de ${C.ciudad}`,`${C.marca} · Social media videos for local businesses`);
+document.querySelector('meta[name=description]').content=L(`Reels, fotos, página web y ficha de Google para negocios de ${C.ciudad}. Desde ${C.paquetes[0].precio} € a la semana. ${C.oferta}.`,`Reels, photos, websites and Google profiles for local businesses in the USA, Canada and Australia. Your first reel is free.`);
+const lg=`<div class="lg" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="${lang==="es"}">ES</button><button type="button" data-l="en" aria-pressed="${lang==="en"}">EN</button></div>`;
+const gift=L("Quiero mi reel gratis →","Get my free reel →");
 document.getElementById("app").innerHTML=`
 <header id="hd"><div class="w"><a class="brand" href="#" aria-label="${e(C.marca)}"><img src="${e(C.logo)}" alt="VQC"></a>
-<nav><a class="l" href="#como">Cómo trabajo</a><a class="l" href="#precios">Precios</a><a class="l" href="#preguntas">Preguntas</a><a class="btn sm" href="${wa("Hola, quiero información para mi negocio")}">Hablemos</a></nav></div></header>
+<nav>${lg}<a class="l" href="#como">${L("Cómo trabajo","How it works")}</a><a class="l" href="#precios">${L("Precios","Pricing")}</a><a class="l" href="#preguntas">${L("Preguntas","FAQ")}</a><a class="btn sm" href="${wa(L("Hola, quiero información para mi negocio","Hi, I'd like information for my business"))}">${L("Hablemos","Let's talk")}</a></nav></div></header>
 <main>
 <div class="heroWrap dark"><div class="w hero">
  <div class="rv">
   <img class="hlogo" src="${e(C.logo)}" alt="VQC">
-  <p class="eb">${e(C.marca)} · ${e(C.ciudad)}</p>
-  <h1>Vídeos que <em>traen clientes</em> a tu negocio.</h1>
-  <p class="sub">Reels, fotos, miniaturas y página web para negocios de barrio. Yo voy a tu local, grabo, edito y publico. Tú sigues atendiendo a tus clientes.</p>
-  <div class="ctas"><a class="btn ac" href="${wa("Hola, quiero mi primer reel gratis")}">Quiero mi reel gratis →</a><a class="lnk" href="#precios">Ver precios</a></div>
-  ${C.oferta?`<div class="gift"><b>Regalo</b>${e(C.oferta)} · y tu logo si no tienes</div>`:""}
+  <p class="eb">${e(C.marca)} · ${e(city())}</p>
+  <h1>${L("Vídeos que <em>traen clientes</em> a tu negocio.","Videos that <em>bring customers</em> to your business.")}</h1>
+  <p class="sub">${L("Reels, fotos, miniaturas y página web para negocios de barrio. Yo voy a tu local, grabo, edito y publico. Tú sigues atendiendo a tus clientes.","Reels, photos, thumbnails and websites for local businesses. I edit and post everything for you, so you can keep serving your customers.")}</p>
+  <div class="ctas"><button type="button" class="btn ac js-gift">${gift}</button><a class="lnk" href="#precios">${L("Ver precios","See pricing")}</a></div>
+  <div class="gift"><b>${L("Regalo","Gift")}</b>${L(e(C.oferta)+" · y tu logo si no tienes","Your first reel, free · plus a logo if you don't have one")}</div>
  </div>
  <div class="phone rv"><div class="scr"><span class="tag">Reel · 25 s</span>
-  <div class="ov"><b>Entra despeinado, sal galán</b><i></i><span>Barbería en ${e(C.ciudad)}</span></div>
+  <div class="ov"><b>${L("Entra despeinado, sal galán","Walk in messy, walk out sharp")}</b><i></i><span>${L("Barbería en "+e(C.ciudad),"Barbershop in Miami")}</span></div>
   <div class="ui"><div></div><div></div><div></div></div>
-  <div class="cap"><b>@tunegocio</b>Reserva por WhatsApp · ${e(C.ciudad)}</div></div>
-  <div class="float"><b>Cada semana</b>reels nuevos sin que muevas un dedo</div></div>
+  <div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp · "+e(C.ciudad),"Book on WhatsApp · Miami")}</div></div>
+  <div class="float"><b>${L("Cada semana","Every week")}</b>${L("reels nuevos sin que muevas un dedo","new reels without lifting a finger")}</div></div>
 </div></div>
-<section style="padding-top:60px"><div class="w rv"><p class="eb">Trabajo con</p><div class="secs">${C.sectores.map(s=>`<span>${e(s)}</span>`).join("")}</div></div></section>
+<section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map(s=>`<span>${e(T(s))}</span>`).join("")}</div></div></section>
 <section id="como" style="padding-top:40px"><div class="w">
- <div class="rv"><p class="eb">Cómo trabajo</p><h2>Tú no haces nada. <em>Yo me encargo.</em></h2><p class="sub">Un método sencillo para que tu negocio publique cada semana con estilo propio.</p></div>
+ <div class="rv"><p class="eb">${L("Cómo trabajo","How it works")}</p><h2>${L("Tú no haces nada. <em>Yo me encargo.</em>","You relax. <em>I handle it.</em>")}</h2><p class="sub">${L("Un método sencillo para que tu negocio publique cada semana con estilo propio.","A simple method so your business posts every week with its own style.")}</p></div>
  <div class="steps">
-  <div class="st rv"><h3>Te escucho</h3><p>Una entrevista rápida: qué quieres vender más, tus colores y tu estilo.</p></div>
-  <div class="st rv"><h3>Grabo en tu local</h3><p>Voy con mi equipo y grabo tus trabajos, tu local y tu equipo.</p></div>
-  <div class="st rv"><h3>Edito con tu estilo</h3><p>Reels con textos, miniaturas con tus colores y las fechas especiales de cada mes.</p></div>
-  <div class="st rv"><h3>Publico por ti</h3><p>Con textos y hashtags pensados para que te encuentren en ${e(C.ciudad)}.</p></div>
+  <div class="st rv"><h3>${L("Te escucho","I listen")}</h3><p>${L("Una entrevista rápida: qué quieres vender más, tus colores y tu estilo.","A quick video call: what you want to sell more, your colors and your style.")}</p></div>
+  <div class="st rv"><h3>${L("Grabo en tu local","You film, I guide")}</h3><p>${L("Voy con mi equipo y grabo tus trabajos, tu local y tu equipo.","I send you a simple shot list and you film short clips with your phone.")}</p></div>
+  <div class="st rv"><h3>${L("Edito con tu estilo","I edit in your style")}</h3><p>${L("Reels con textos, miniaturas con tus colores y las fechas especiales de cada mes.","Reels with text, thumbnails in your colors and every special date of the month.")}</p></div>
+  <div class="st rv"><h3>${L("Publico por ti","I post for you")}</h3><p>${L("Con textos y hashtags pensados para que te encuentren en "+e(C.ciudad)+".","With captions and hashtags so local customers can find you.")}</p></div>
  </div>
 </div></section>
 <section class="dark" id="precios"><div class="w">
- <div class="rv"><p class="eb">Precios claros</p><h2>Paquetes <em>por semana</em></h2><p class="sub">En una red social: Instagram, TikTok o Facebook. Pagas por semana, sin sorpresas.</p></div>
- <div class="plans">${C.paquetes.map(p=>`<div class="plan rv${p.destacado?" hl":""}"><div><p class="nt">${e(p.nota)}</p><h3>${e(p.nombre)}</h3></div>
-  <div><div class="pr">${eur(p.precio)}<small> /semana</small></div><p class="iva">+ ${C.iva} % IVA (${con(p.precio)}) · unos ${eur(p.precio*4)} al mes</p></div>
-  <ul><li>${p.reels} reels a la semana</li><li>${p.fotos} fotos a la semana</li><li>Miniatura con tu estilo en cada reel</li><li>Textos y hashtags para cada publicación</li><li>Fechas especiales: Navidad, Día de la Madre, Feria…</li></ul>
-  <a class="btn" href="${wa("Hola, me interesa el paquete "+p.nombre)}">Quiero el ${e(p.nombre)}</a></div>`).join("")}</div>
+ <div class="rv"><p class="eb">${L("Precios claros","Simple pricing")}</p><h2>${L("Paquetes <em>por semana</em>","Weekly <em>plans</em>")}</h2><p class="sub">${L("En una red social: Instagram, TikTok o Facebook. Pagas por semana, sin sorpresas.","On one platform: Instagram, TikTok or Facebook. Pay weekly, no surprises.")}</p></div>
+ <div class="plans">${C.paquetes.map(p=>`<div class="plan rv${p.destacado?" hl":""}"><div><p class="nt">${e(T({es:p.nota,en:p.notaEN}))}</p><h3>${e(T({es:p.nombre,en:p.nombreEN}))}</h3></div>
+  <div><div class="pr">${money(p.precio)}<small> ${L("/semana","/week")}</small></div><p class="iva">${isEN()?`USD · about ${money(p.precio*4)} a month`:`+ ${C.iva} % IVA (${con(p.precio)}) · unos ${money(p.precio*4)} al mes`}</p></div>
+  <ul><li>${p.reels} ${L("reels a la semana","reels a week")}</li><li>${p.fotos} ${L("fotos a la semana","photos a week")}</li><li>${L("Miniatura con tu estilo en cada reel","A custom thumbnail for every reel")}</li><li>${L("Textos y hashtags para cada publicación","Captions and hashtags for every post")}</li><li>${L("Fechas especiales: Navidad, Día de la Madre, Feria…","Special dates: Christmas, Mother's Day, Black Friday…")}</li></ul>
+  <a class="btn" href="${wa(L("Hola, me interesa el paquete "+p.nombre,"Hi, I'm interested in the "+p.nombreEN+" plan"))}">${L("Quiero el "+e(p.nombre),"I want "+e(p.nombreEN))}</a></div>`).join("")}</div>
  <div class="extras">
-  <div class="ex rv"><h3>Página web</h3><div class="pr">${eur(C.web.crear)}</div><p>+ ${C.iva} % IVA, una vez. Con botón de cita por WhatsApp, precios, fotos y mapa. Mantenimiento: ${eur(C.web.semana)} + IVA a la semana.</p></div>
-  <div class="ex rv"><h3>Ficha de Google</h3><div class="pr">${eur(C.google.crear)}</div><p>+ ${C.iva} % IVA, una vez. Para salir en Google Maps cuando buscan tu negocio cerca.</p></div>
-  <div class="ex rv"><h3>Logo de regalo</h3><div class="pr">0 €</div><p>Si tu negocio no tiene logo, te lo hago gratis al contratar un paquete.</p></div>
+  <div class="ex rv"><h3>${L("Página web","Website")}</h3><div class="pr">${money(C.web.crear)}</div><p>${L(`+ ${C.iva} % IVA, una vez. Con botón de cita por WhatsApp, precios, fotos y mapa. Mantenimiento: ${money(C.web.semana)} + IVA a la semana.`,`One-time. With a WhatsApp booking button, prices, photos and map. Upkeep: ${money(C.web.semana)} a week.`)}</p></div>
+  <div class="ex rv"><h3>${L("Ficha de Google","Google profile")}</h3><div class="pr">${money(C.google.crear)}</div><p>${L(`+ ${C.iva} % IVA, una vez. Para salir en Google Maps cuando buscan tu negocio cerca.`,"One-time. So you show up on Google Maps when people search nearby.")}</p></div>
+  <div class="ex rv"><h3>${L("Logo de regalo","Free logo")}</h3><div class="pr">${L("0 €","$0")}</div><p>${L("Si tu negocio no tiene logo, te lo hago gratis al contratar un paquete.","If your business has no logo, I'll make one for free when you sign up for a plan.")}</p></div>
  </div>
 </div></section>
 <section id="preguntas"><div class="w">
- <div class="rv"><p class="eb">Preguntas</p><h2>Lo que <em>suelen</em> preguntarme</h2></div>
+ <div class="rv"><p class="eb">${L("Preguntas","FAQ")}</p><h2>${L("Lo que <em>suelen</em> preguntarme","What people <em>usually</em> ask")}</h2></div>
  <div class="faq rv">
-  <details><summary>¿Tengo que saber de redes sociales?</summary><p>No. Yo grabo, edito y publico. Tú solo me dices qué quieres vender esa semana.</p></details>
-  <details><summary>¿Quién graba los vídeos?</summary><p>Yo. Voy a tu local en el horario que te venga bien y grabo sin molestar a tus clientes.</p></details>
-  <details><summary>¿Cómo se paga?</summary><p>Por semana, con factura y el IVA incluido en la factura.</p></details>
-  <details><summary>¿La página web es mía?</summary><p>El dominio (la dirección de tu web) es tuyo y va a tu nombre. La web la creo y la mantengo yo mientras trabajemos juntos, y me encargo de tenerla siempre al día.</p></details>
-  <details><summary>¿Cuándo veo resultados?</summary><p>Publicar con constancia es lo que hace crecer un perfil. Desde la primera semana tu negocio tendrá contenido nuevo y cuidado.</p></details>
+  <details><summary>${L("¿Tengo que saber de redes sociales?","Do I need to know about social media?")}</summary><p>${L("No. Yo grabo, edito y publico. Tú solo me dices qué quieres vender esa semana.","No. I edit and post. You just tell me what you want to sell that week.")}</p></details>
+  <details><summary>${L("¿Quién graba los vídeos?","Who films the videos?")}</summary><p>${L("Yo. Voy a tu local en el horario que te venga bien y grabo sin molestar a tus clientes. Si estás lejos, te guío para grabarlo con tu móvil.","You film short clips with your phone following my simple shot list, and send them to me on WhatsApp. I turn them into professional reels.")}</p></details>
+  <details><summary>${L("¿Cómo se paga?","How do I pay?")}</summary><p>${L("Por semana, con factura y el IVA incluido en la factura.","Weekly, with an invoice, in US dollars.")}</p></details>
+  <details><summary>${L("¿La página web es mía?","Is the website mine?")}</summary><p>${L("El dominio (la dirección de tu web) es tuyo y va a tu nombre. La web la creo y la mantengo yo mientras trabajemos juntos, y me encargo de tenerla siempre al día.","The domain (your web address) is yours and in your name. I build and maintain the site while we work together and keep it up to date.")}</p></details>
+  <details><summary>${L("¿Trabajas con negocios de fuera de Badajoz?","Do you work with businesses outside Spain?")}</summary><p>${L("Sí: en toda España, Estados Unidos, Canadá y Australia. Hablamos por videollamada, te mando una lista sencilla de tomas para grabar con tu móvil, me las envías por WhatsApp y yo edito y publico tus reels.","Yes: the USA, Canada and Australia. We talk on a video call, I send you a simple shot list to film with your phone, you send me the clips on WhatsApp, and I edit and post your reels.")}</p></details>
+  <details><summary>${L("¿Cuándo veo resultados?","When will I see results?")}</summary><p>${L("Publicar con constancia es lo que hace crecer un perfil. Desde la primera semana tu negocio tendrá contenido nuevo y cuidado.","Posting consistently is what grows a profile. From week one, your business will have fresh, polished content.")}</p></details>
  </div>
 </div></section>
 <section style="padding-top:0"><div class="w"><div class="final rv">
- <div><h2>¿Empezamos con tu <em>reel gratis</em>?</h2><p>Escríbeme y paso por tu negocio esta semana.</p></div>
- <div class="cinfo"><a class="btn" href="${wa("Hola, quiero mi primer reel gratis")}">Escribir por WhatsApp</a>
-  <span style="margin-top:14px">${e(C.tuNombre)} · ${e(C.telefono)}</span>${C.email?`<a href="mailto:${e(C.email)}">${e(C.email)}</a>`:""}${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">@${e(C.instagram)}</a>`:""}</div>
+ <div><h2>${L("¿Empezamos con tu <em>reel gratis</em>?","Shall we start with your <em>free reel</em>?")}</h2><p>${L("Escríbeme y paso por tu negocio esta semana.","Message me and we'll get started this week.")}</p></div>
+ <div class="cinfo"><button type="button" class="btn js-gift">${L("Pedir mi reel gratis","Get my free reel")}</button>${C.citas?`<a class="lnk" style="margin-top:12px;color:#fff;display:inline-flex;gap:8px;align-items:center" href="${e(C.citas)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${L("Reservar una llamada","Book a call")}</a>`:""}
+  <span style="margin-top:14px">${e(C.tuNombre)} · ${isEN()?"+34 ":""}${e(C.telefono)}</span>${C.email?`<a href="mailto:${e(C.email)}">${e(C.email)}</a>`:""}${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">@${e(C.instagram)}</a>`:""}</div>
 </div></div></section>
 </main>
-<footer><div class="w"><span>© ${new Date().getFullYear()} ${e(C.marca)} · ${e(C.ciudad)}</span><span>${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">Instagram</a>`:""}${C.instagram&&C.tiktok?" · ":""}${C.tiktok?`<a href="https://tiktok.com/@${e(C.tiktok)}">TikTok</a>`:""}</span></div></footer>
-<a class="wa" href="${wa("Hola, quiero información")}" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>`;
-const hd=document.getElementById("hd");const onS=()=>hd.classList.toggle("on",scrollY>20);addEventListener("scroll",onS,{passive:true});onS();
+<dialog id="dlg" aria-labelledby="dlgT"><form class="fm" id="fm" novalidate>
+ <button type="button" class="x" aria-label="${L("Cerrar","Close")}" id="dlgX">×</button>
+ <h3 id="dlgT">${L("Tu primer reel, <em>gratis</em>","Your first reel, <em>free</em>")}</h3>
+ <p class="sub">${L("Rellena esto en 1 minuto y te contesto por WhatsApp. Lo que no tengas, déjalo en blanco.","Fill this in about a minute and I'll reply on WhatsApp. Leave blank anything you don't have.")}</p>
+ <label>${L("Tu nombre","Your name")}<input name="dueno" required autocomplete="name" placeholder="${L("Ej: Carlos","E.g. Mike")}"></label>
+ <label>${L("Nombre del negocio","Business name")}<input name="neg" required autocomplete="organization" placeholder="${L("Ej: Barbería El Corte","E.g. Fresh Cuts Barbershop")}"></label>
+ <label>${L("Tipo de negocio","Type of business")}<select name="tipo" required><option value="">${L("Elige uno…","Choose one…")}</option>${SECT.slice(0,-1).map(s=>`<option>${e(T(s))}</option>`).join("")}<option>${L("Bar o restaurante","Bar or restaurant")}</option><option>${L("Tienda","Store")}</option><option>${L("Otro","Other")}</option></select></label>
+ <label>${L("Dirección del local","Business address")}<input name="dir" autocomplete="street-address" placeholder="${L("Ej: Calle Menacho, 10","E.g. 123 Main Street")}"></label>
+ <label>${L("Ciudad y país","City and country")}<input name="ciudad" required placeholder="${L("Ej: Badajoz, España","E.g. Miami, USA")}"></label>
+ <label>${L("Teléfono del negocio","Business phone")}<input name="tel" type="tel" autocomplete="tel" placeholder="${L("Si es distinto de tu WhatsApp","If different from your WhatsApp")}"></label>
+ <label>${L("Correo electrónico","Email")}<input name="mail" type="email" autocomplete="email" placeholder="${L("tucorreo@gmail.com","you@gmail.com")}"></label>
+ <label>${L("Tu web o Instagram, si tienes","Your website or Instagram, if any")}<input name="web" placeholder="${L("Ej: @barberiaelcorte","E.g. @freshcuts")}"></label>
+ <label>${L("¿Qué quieres vender más?","What do you want to sell more of?")}<input name="vender" placeholder="${L("Ej: degradados, manicura semipermanente…","E.g. fades, gel manicures…")}"></label>
+ <div><p style="font-weight:700;font-size:14px;margin-bottom:6px">${L("¿Cómo prefieres que hablemos?","How would you like to talk?")}</p>
+ <div class="seg" role="group" aria-label="${L("Forma de contacto","Contact method")}"><button type="button" data-v="${L("Llamada","Phone call")}" aria-pressed="true"><svg viewBox="0 0 24 24">${PH}</svg>${L("Llamada","Phone call")}</button><button type="button" data-v="${L("Videollamada","Video call")}" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>${L("Videollamada","Video call")}</button></div></div>
+ <label>${L("¿Cuándo te viene bien?","When suits you best?")}<select name="hora"><option>${L("Por la mañana","Morning")}</option><option>${L("A mediodía","Midday")}</option><option>${L("Por la tarde","Afternoon")}</option><option>${L("Cualquier hora","Any time")}</option></select></label>
+ <label>${L("¿Cómo me has conocido?","How did you find me?")}<select name="origen"><option value="">${L("Elige una opción…","Choose an option…")}</option>${[["Tarjeta","Business card"],["Instagram","Instagram"],["TikTok","TikTok"],["Facebook","Facebook"],["Google","Google"],["Me lo recomendó alguien","Someone recommended you"],["Pasé por tu negocio","You visited my business"],["Otro","Other"]].map(o=>`<option>${L(o[0],o[1])}</option>`).join("")}</select></label>
+ <label class="chk"><input type="checkbox" name="priv" required><span>${L(`Acepto que ${e(C.tuNombre)} use estos datos solo para contactarme sobre mi reel. Puedo pedir que los borre cuando quiera escribiendo a ${e(C.email)}.`,`I agree that ${e(C.tuNombre)} may use this information only to contact me about my reel. I can ask for it to be deleted at any time by writing to ${e(C.email)}.`)}</span></label>
+ <p class="err" id="err" role="alert"></p>
+ <button type="submit" class="btn ac send">${L("Enviar por WhatsApp →","Send on WhatsApp →")}</button>
+</form>
+<div class="fm" id="paso2" hidden>
+ <button type="button" class="x" aria-label="${L("Cerrar","Close")}" id="dlgX2">×</button>
+ <div class="ok" aria-hidden="true">✓</div>
+ <h3>${L("¡Recibido! Ahora, <em>enséñame tu negocio</em>","Got it! Now, <em>show me your business</em>")}</h3>
+ ${C.citas?`<a class="btn ac send cal" href="${e(C.citas)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${L("Elegir día y hora de la llamada","Pick a day and time for our call")}</a><p class="sub" style="margin-top:-4px">${L("Verás los huecos libres en tu propia hora. Te llamo por WhatsApp, llamada o videollamada.","You'll see free slots in your own time zone. I'll call you on WhatsApp, voice or video.")}</p>`:""}
+ <p class="sub">${L("Con unas fotos o vídeos de tu local y tus trabajos, tu reel gratis queda mucho mejor.","A few photos or videos of your place and your work make your free reel much better.")}</p>
+ <label class="up">${L("Elegir de la fototeca","Choose from your photos")}<span class="rec">${L("Recomendado: clips de vídeo","Recommended: video clips")}</span><small id="upN">${L("Fotos o vídeos de tu local, tu equipo y tus trabajos","Photos or videos of your place, your team and your work")}</small><input type="file" id="files" accept="image/*,video/*" multiple></label>
+ <button type="button" class="btn ac send" id="shareB" hidden>${L("Enviar mis fotos por WhatsApp →","Send my photos on WhatsApp →")}</button>
+ <ol class="stp" id="manual"><li>${L("Abre el chat de WhatsApp que se acaba de crear conmigo.","Open the WhatsApp chat we just started.")}</li><li>${L('Toca el clip 📎 y luego "Fotos y vídeos".','Tap the clip 📎 and then "Photos & videos".')}</li><li>${L("Elige 3 a 10 fotos o vídeos y envíalos.","Pick 3 to 10 photos or videos and send them.")}</li></ol>
+</div></dialog>
+<footer><div class="w"><span>© ${new Date().getFullYear()} ${e(C.marca)} · ${e(city())}</span><span>${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">Instagram</a>`:""}${C.instagram&&C.tiktok?" · ":""}${C.tiktok?`<a href="https://tiktok.com/@${e(C.tiktok)}">TikTok</a>`:""}</span></div></footer>
+<a class="wa" href="${wa(L("Hola, quiero información","Hi, I'd like some information"))}" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>`;
+bind();
+}
+function bind(){
+const hd=document.getElementById("hd");const onS=()=>hd.classList.toggle("on",scrollY>20);onS();window.onscroll=onS;
+document.querySelectorAll(".lg button").forEach(b=>b.onclick=()=>{if(b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem("vqc-lang",lang)}catch(_){}render();document.querySelectorAll(".rv").forEach(x=>x.classList.add("in"))});
+const dlg=document.getElementById("dlg"),fm=document.getElementById("fm");let via=L("Llamada","Phone call");
+document.querySelectorAll(".js-gift").forEach(b=>b.addEventListener("click",()=>{dlg.showModal?dlg.showModal():dlg.setAttribute("open","")}));
+document.getElementById("dlgX").onclick=()=>dlg.close();document.getElementById("dlgX2").onclick=()=>dlg.close();
+const fi=document.getElementById("files"),shareB=document.getElementById("shareB"),upDef=document.getElementById("upN").textContent;
+fi.onchange=()=>{const n=fi.files.length;document.getElementById("upN").textContent=n?n+L(n>1?" archivos elegidos":" archivo elegido",n>1?" files selected":" file selected"):upDef;const ok=n&&navigator.canShare&&navigator.canShare({files:[...fi.files]});shareB.hidden=!ok};
+shareB.onclick=()=>navigator.share({files:[...fi.files],text:L("Fotos y vídeos para mi reel gratis","Photos and videos for my free reel")}).catch(()=>{});
+dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});
+fm.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{via=b.dataset.v;fm.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+fm.addEventListener("submit",ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(fm)),er=document.getElementById("err");
+ if(!d.dueno.trim()||!d.neg.trim()||!d.tipo||!d.ciudad.trim()){er.textContent=L("Rellena tu nombre, el del negocio, el tipo y la ciudad.","Please fill in your name, business name, type and city.");return}
+ if(!d.priv){er.textContent=L("Marca la casilla de privacidad para poder enviarlo.","Please tick the privacy box to send it.");return}
+ const o=(k,l)=>d[k].trim()?`\n${l}: ${d[k].trim()}`:"";
+ const t=isEN()
+  ?`Hi, I'm ${d.dueno.trim()} and I'd like my free first reel 🎁\n\n🏪 Business: ${d.neg.trim()}\n✂️ Type: ${d.tipo}${o("dir","🏠 Address")}\n📍 City: ${d.ciudad.trim()}${o("tel","☎️ Phone")}${o("mail","✉️ Email")}${o("web","🌐 Website/Instagram")}${o("vender","⭐ I want to sell more")}${o("origen","👀 Found you through")}\n📞 I prefer: ${via}\n🕐 Best time: ${d.hora.toLowerCase()}`
+  :`Hola, soy ${d.dueno.trim()} y quiero mi primer reel gratis 🎁\n\n🏪 Negocio: ${d.neg.trim()}\n✂️ Tipo: ${d.tipo}${o("dir","🏠 Dirección")}\n📍 Ciudad: ${d.ciudad.trim()}${o("tel","☎️ Teléfono")}${o("mail","✉️ Correo")}${o("web","🌐 Web/Instagram")}${o("vender","⭐ Quiero vender más")}${o("origen","👀 Te conocí por")}\n📞 Prefiero: ${via}\n🕐 Mejor: ${d.hora.toLowerCase()}`;
+ const w=window.open(wa(t),"_blank");if(!w)location.href=wa(t);fm.hidden=true;document.getElementById("paso2").hidden=false});
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1}):null;
-document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
-const ld={"@context":"https://schema.org","@type":"ProfessionalService",name:C.marca,email:C.email,sameAs:[C.instagram&&"https://instagram.com/"+C.instagram,C.tiktok&&"https://tiktok.com/@"+C.tiktok].filter(Boolean),telephone:C.telefono,areaServed:C.ciudad,url:location.href};
-const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+document.querySelectorAll(".rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
+}
+render();
+const ld={"@context":"https://schema.org","@type":"ProfessionalService",name:C.marca,email:C.email,sameAs:[C.instagram&&"https://instagram.com/"+C.instagram,C.tiktok&&"https://tiktok.com/@"+C.tiktok].filter(Boolean),telephone:C.telefono,areaServed:[C.ciudad,"España","United States","Canada","Australia"],url:location.href.split("?")[0]};
+const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
 </script>
 </body>
 </html>
