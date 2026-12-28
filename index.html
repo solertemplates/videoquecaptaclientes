@@ -232,7 +232,9 @@ header .btn:hover{background:var(--t);color:#fff}
 .secH{margin-top:12px;font-size:14px;color:var(--m)}
 .sdlg{margin:auto;border:0;background:transparent;padding:20px;overflow:visible;text-align:center;max-width:calc(100vw - 32px)}
 .sdlg::backdrop{background:rgba(10,10,10,.75);backdrop-filter:blur(4px)}
-.sph{transform:none;width:min(300px,70vw);max-height:72dvh;margin:0 auto}
+.sph{transform:none;width:min(300px,70vw,calc(68dvh * 9 / 18.5));margin:0 auto}
+.sph .scr{-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.sph .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:36px}
 .sdl{color:#fff;margin:16px 0 12px;font-weight:600}
 .sx{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--t);font-size:26px;line-height:1;cursor:pointer;z-index:2}
 .scr.vid::before{display:none}
@@ -405,7 +407,7 @@ document.getElementById("sdlgX").onclick=cerrarS;sdlg.addEventListener("click",e
 sdlg.addEventListener("close",()=>{const v=sscr.querySelector("video");if(v)v.pause()});
 document.querySelectorAll(".js-gift2").forEach(b=>b.onclick=()=>{cerrarS();dlg.showModal?dlg.showModal():dlg.setAttribute("open","")});
 document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=SD[i]||SD[8],nom=T(SECT[i]),vid=(C.sectoresVideo||[])[i];
- if(vid){sscr.classList.add("vid");sscr.style.background="#000";sscr.innerHTML=`<video src="${e(vid)}" playsinline controls autoplay muted loop style="width:100%;height:100%;object-fit:cover"></video>`}
+ if(vid){sscr.classList.add("vid");sscr.style.background="#000";sscr.innerHTML=`<video src="${e(vid)}" playsinline webkit-playsinline controls autoplay muted loop></video>`}
  else{sscr.classList.remove("vid");sscr.style.background=`linear-gradient(170deg,#1a1d22,${d[2]})`;sscr.innerHTML=`<span class="tag">Reel · 25 s</span><div class="ov"><b>${e(isEN()?d[1]:d[0])}</b><i></i><span>${e(nom)} · ${e(city())}</span></div><div class="ui"><div></div><div></div><div></div></div><div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp","Book on WhatsApp")}</div>`}
  document.getElementById("sdlL").textContent=L("Ejemplo de reel · ","Sample reel · ")+nom;
  sdlg.showModal?sdlg.showModal():sdlg.setAttribute("open","")});
