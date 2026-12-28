@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="logo-perfil.jpg">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono-180.png">
 <meta name="theme-color" content="#FFFFFF">
 <title>Redes sociales y web para negocios de Badajoz</title>
 <meta name="description" content="">
@@ -33,10 +34,10 @@ const CONFIG = {
   colorAcento: "#00F2B8",
   colorFondo:  "#FFFFFF",
 
-  sectores: ["Gimnasios","Salones de uñas","Barberías","Cafeterías","Peluquerías","Clínicas veterinarias","Centros de estética","Talleres","Y más negocios de barrio"],
-  sectoresEN: ["Gyms","Nail salons","Barbershops","Coffee shops","Hair salons","Vet clinics","Beauty centers","Auto repair shops","And more local businesses"],
+  sectores: ["Gimnasios","Salones de uñas","Barberías","Cafeterías","Peluquerías","Clínicas veterinarias","Centros de estética","Talleres","Bodas","Eventos: cumpleaños y bautizos","Y más negocios de barrio"],
+  sectoresEN: ["Gyms","Nail salons","Barbershops","Coffee shops","Hair salons","Vet clinics","Beauty centers","Auto repair shops","Weddings","Events: birthdays and christenings","And more local businesses"],
   // Vídeo de ejemplo de cada sector, en el mismo orden. Cuando tengas uno, sube el vídeo a GitHub y pon aquí su nombre, ej. "barberia.mp4"
-  sectoresVideo: ["gimnasio.mp4","unas.mp4","barberia.mp4","cafeteria.mp4","","","","",""],
+  sectoresVideo: ["gimnasio.mp4","unas.mp4","barberia.mp4","cafeteria.mp4","","","","","","",""],
 
   // Precios por semana, sin IVA
   paquetes: [
@@ -238,6 +239,67 @@ header .btn:hover{background:var(--t);color:#fff}
 .sdl{color:#fff;margin:16px 0 12px;font-weight:600}
 .sx{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--t);font-size:26px;line-height:1;cursor:pointer;z-index:2}
 .scr.vid::before{display:none}
+/* formulario más bonito */
+.fm{gap:14px}
+.fmh{margin:-8px -8px 4px;padding:22px 20px 18px;border-radius:20px;background:linear-gradient(135deg,#E6FBF6,#F3FFFB 60%,#FFF6DD);position:relative}
+.fmh .gi{position:absolute;right:16px;top:14px;font-size:34px;transform:rotate(12deg)}
+.fmh h3{font-size:30px;padding-right:44px}.fmh .sub{margin-top:6px!important;font-size:15px}
+.fm label{font-size:14px}
+.fm input,.fm select{background:#F4F6F6;border-color:transparent}
+.fm input:focus,.fm select:focus{background:#fff}
+.seg button{border-color:#E3E7E6;background:#F4F6F6}
+.seg button[aria-pressed=true]{background:#E6FBF6;color:var(--t);border-color:var(--a)}
+.opt{border:1px dashed #CFD6D4;border-radius:14px;padding:12px 14px}
+.opt summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--a2);list-style:none}
+.opt summary::-webkit-details-marker{display:none}
+.opt summary::after{content:" +";}
+.opt[open] summary::after{content:" −"}
+.optb{display:grid;gap:14px;margin-top:14px}
+.fm .send{width:100%;justify-content:center;font-size:17px;padding:18px}
+.fm .x{background:#E6FBF6;color:var(--a2);border-radius:50%;width:40px;height:40px;font-size:24px;margin:0 0 -6px 0}
+.fm label{color:#3A3F44}
+.fm input,.fm select{border:1.5px solid #E3E7E6}
+.fm input:focus,.fm select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(0,242,184,.25)}
+.fm .chk input{accent-color:#00C9A0}
+.fnote{display:flex;gap:12px;align-items:flex-start;background:#FFF6DD;border:1px solid #F3E3B0;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:#3A3F44}
+.fnote span{font-size:22px;line-height:1}
+.fm .send{background:linear-gradient(90deg,#00F2B8,#00C9A0);color:var(--t);box-shadow:0 12px 24px -12px rgba(0,201,160,.6)}
+/* sin adornos que caen ni guirnaldas (se puede quitar esta línea para volver a ponerlos) */
+.tmp-fx,.tmp-gar{display:none!important}
+.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.st{border-top:0;padding:22px;border-radius:20px;background:#fff;border:1px solid #E6EAE9;box-shadow:0 10px 30px -22px rgba(0,0,0,.25)}
+.st::before{font-size:14px;color:#8A9095;margin-bottom:10px;content:"Paso " counter(s)}
+html[lang^=en] .st::before{content:"Step " counter(s)}
+.sti{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--bg);margin-bottom:14px}
+.sti svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st h3{font-size:22px}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.soc{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:#3A3F44;line-height:1.35}
+.soc .si{display:inline-flex;flex:0 0 auto}.soc .si svg{width:30px;height:30px;margin-right:-6px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.soc .si svg:last-child{margin-right:0}
+.pbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.pb{background:var(--bg);border-radius:20px;padding:22px}
+.pe{font-size:30px;display:block;margin-bottom:10px}
+.pb h3{font-size:20px;margin-bottom:6px}.pb p{color:#3A3F44;font-size:15px}
+@media(max-width:1000px){.pbs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pbs{grid-template-columns:1fr}}
+.wk{margin-top:22px;display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center;background:#fff;border:1px solid #E6EAE9;border-radius:24px;padding:26px;box-shadow:0 14px 34px -26px rgba(0,0,0,.3)}
+.wk h3{font-size:26px;margin-bottom:8px}.wk h3 em{font-style:normal;color:var(--a2)}.wk p{color:#3A3F44;font-size:15px}
+.dys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dy{border-radius:14px;padding:12px 4px;text-align:center;background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.dy b{display:block;font:700 18px "Space Grotesk",sans-serif;color:var(--c)}
+.dy span{display:block;font-size:11.5px;font-weight:700;line-height:1.2;margin-top:6px;color:#2A2D31}
+@media(max-width:900px){.wk{grid-template-columns:1fr}}
+@media(max-width:480px){.dys{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gift{display:flex;align-items:center;gap:12px;background:#FFF6DD;border:1px solid #F3E3B0;color:var(--t);border-radius:18px;padding:12px 16px;font-weight:500;font-size:15px;line-height:1.4;max-width:30em}
+.gift b{background:none;color:var(--t);padding:0;font-size:16px;border-radius:0}
+.gic{font-size:28px;line-height:1}
+.hero .phone .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .phone .scr{-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.hero .phone .tag{z-index:2}
+.ov .nb{display:block;font:800 20px/1.2 Manrope,sans-serif;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -279,7 +341,9 @@ const ivaTxt=(n)=>isEN()?"":` + ${C.iva} % IVA`;
 const T=(o)=>isEN()&&o.en!=null?o.en:o.es;
 const city=()=>isEN()?"USA · Canada · Australia":C.ciudad;
 const PH='<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>';
-const SD=[["Hoy no se falla","No skipping today","#65A30D","#F0F8E6"],["Uñas que se notan","Nails that get noticed","#FF5FA2","#FFEAF3"],["Entra despeinado, sal galán","Walk in messy, walk out sharp","#00C9A0","#E6FBF6"],["El café que te alegra el día","The coffee that makes your day","#E5383B","#FDEAEA"],["Tu pelo, como lo soñabas","Your hair, the way you dreamed it","#9B5DE5","#F3ECFD"],["Tu mascota, en buenas manos","Your pet, in good hands","#FF8A3D","#FFF0E6"],["Mímate, te lo mereces","Treat yourself, you deserve it","#E0B000","#FFF8DC"],["Tu coche, como nuevo","Your car, like new","#3B82F6","#EAF2FE"],["Tu negocio, en vídeo","Your business, on video","#6B7076","#F1F3F4"]];
+const SDT=["Gimnasio", "Salón de uñas", "Barbería", "Cafetería", "Peluquería", "Clínica veterinaria", "Centro de estética", "Taller", "Boda", "Bautizo", "Negocio local"],SDTE=["Gym", "Nail salon", "Barbershop", "Coffee shop", "Hair salon", "Vet clinic", "Beauty center", "Auto repair shop", "Wedding", "Christening", "Local business"];
+const SDN=["Gimnasio FitZona", "Uñas Lola", "Barbería El Corte", "Cafetería de Paco", "Peluquería Marisa", "Clínica Veterinaria Huellas", "Estética Bella", "Taller Hermanos Ruiz", "Boda de Ana y Luis", "Bautizo de Martina", "Tu negocio"];
+const SD=[["Hoy no se falla","No skipping today","#65A30D","#F0F8E6"],["Uñas que se notan","Nails that get noticed","#FF5FA2","#FFEAF3"],["Entra despeinado, sal galán","Walk in messy, walk out sharp","#00C9A0","#E6FBF6"],["El café que te alegra el día","The coffee that makes your day","#E5383B","#FDEAEA"],["Tu pelo, como lo soñabas","Your hair, the way you dreamed it","#9B5DE5","#F3ECFD"],["Tu mascota, en buenas manos","Your pet, in good hands","#FF8A3D","#FFF0E6"],["Mímate, te lo mereces","Treat yourself, you deserve it","#E0B000","#FFF8DC"],["Tu coche, como nuevo","Your car, like new","#3B82F6","#EAF2FE"],["El día más bonito, para siempre","Your big day, forever","#C9A227","#FBF5E3"],["Momentos que se quedan","Moments that stay","#0EA5E9","#E6F6FD"],["Tu negocio, en vídeo","Your business, on video","#6B7076","#F1F3F4"]];
 const SECT=C.sectores.map((s,i)=>({es:s,en:C.sectoresEN[i]}));
 function render(){
 document.documentElement.lang=lang;
@@ -298,22 +362,22 @@ document.getElementById("app").innerHTML=`
   <h1>${L("Vídeos que <em>traen clientes</em> a tu negocio.","Videos that <em>bring customers</em> to your business.")}</h1>
   <p class="sub">${L("Reels, fotos, miniaturas y página web para negocios de barrio. Yo voy a tu local, grabo, edito y publico. Tú sigues atendiendo a tus clientes.","Reels, photos, thumbnails and websites for local businesses. I edit and post everything for you, so you can keep serving your customers.")}</p>
   <div class="ctas"><button type="button" class="btn ac js-gift">${gift}</button><a class="lnk" href="#precios">${L("Ver precios","See pricing")}</a></div>
-  <div class="gift"><b>${L("Regalo","Gift")}</b>${L(e(C.oferta)+" · y tu logo si no tienes","Your first reel, free · plus a logo if you don't have one")}</div>
+  <div class="gift"><span class="gic" aria-hidden="true">🎁</span><span>${L("<b>Tu primer reel es gratis.</b><br>Y si tu negocio no tiene logo, también te lo hago gratis.","<b>Your first reel is free.</b><br>And if you don't have a logo, I'll make one for free too.")}</span></div>
+  <div class="soc"><span class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19v-6.2h2.1l.3-2.4h-2.4V8.9c0-.7.2-1.2 1.2-1.2h1.3V5.6c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1V19z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#fff" d="M15.6 5.5c.4 1.3 1.4 2.3 2.8 2.5v2.3c-1 0-2-.3-2.8-.8v4.6a4.1 4.1 0 1 1-4.1-4.1h.4v2.4a1.8 1.8 0 1 0 1.4 1.7V5.5z"/></svg></span><span>${L("Tus redes <b>activas toda la semana</b>: Facebook, Instagram y TikTok","Your socials <b>active all week</b>: Facebook, Instagram and TikTok")}</span></div>
  </div>
- <div class="phone rv"><div class="scr"><span class="tag">Reel · 25 s</span>
-  <div class="ov"><b>${L("Entra despeinado, sal galán","Walk in messy, walk out sharp")}</b><i></i><span>${L("Barbería en "+e(C.ciudad),"Barbershop in Miami")}</span></div>
-  <div class="ui"><div></div><div></div><div></div></div>
-  <div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp · "+e(C.ciudad),"Book on WhatsApp · Miami")}</div></div>
+ <div class="phone rv"><div class="scr vid"><video src="cafeteria.mp4" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${L("Ejemplo de reel para una cafetería","Sample reel for a coffee shop")}"></video><span class="tag">${L("Ejemplo de reel","Sample reel")}</span></div>
   <div class="float"><b>${L("Cada semana","Every week")}</b>${L("reels nuevos sin que muevas un dedo","new reels without lifting a finger")}</div></div>
 </div></div>
-<section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map((s,i)=>`<button type="button" class="sec" data-i="${i}" style="--c:${(SD[i]||SD[8])[2]};--bg:${(SD[i]||SD[8])[3]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${e(T(s))}</button>`).join("")}</div><p class="secH">${L("Toca un sector y mira un ejemplo","Tap a business type to see an example")}</p></div></section>
+<section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map((s,i)=>`<button type="button" class="sec" data-i="${i}" style="--c:${(SD[i]||SD[SD.length-1])[2]};--bg:${(SD[i]||SD[SD.length-1])[3]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${e(T(s))}</button>`).join("")}</div><p class="secH">${L("Toca un sector y mira un ejemplo","Tap a business type to see an example")}</p></div></section>
+<section id="problemas" style="padding-top:40px"><div class="w"><div class="rv"><p class="eb">${L("¿Te suena?","Sound familiar?")}</p><h2>${L("Tienes un buen negocio, pero <em>te faltan clientes</em>","You have a great business, but <em>you need more customers</em>")}</h2><p class="sub">${L("Esto es lo que te resuelvo:","Here's what I fix for you:")}</p></div><div class="pbs"><div class="pb rv" style="--bg:#E6FBF6"><span class="pe" aria-hidden="true">⏰</span><h3>${L("No tienes tiempo para las redes","No time for social media")}</h3><p>${L("Yo grabo, edito y publico por ti. Tú solo atiendes a tus clientes.","I film, edit and post for you. You just look after your customers.")}</p></div><div class="pb rv" style="--bg:#FFEAF3"><span class="pe" aria-hidden="true">👀</span><h3>${L("Publicas y nadie te ve","You post and nobody sees it")}</h3><p>${L("Hago reels pensados para que la gente de "+e(C.ciudad)+" te encuentre y entre por tu puerta.","I make reels designed so local people find you and walk in.")}</p></div><div class="pb rv" style="--bg:#FFF6DD"><span class="pe" aria-hidden="true">🤷</span><h3>${L("No sabes qué subir","You don't know what to post")}</h3><p>${L("Cada semana tienes contenido nuevo, y también para Navidad, San Valentín, el Día de la Madre…","Fresh content every week, plus Christmas, Valentine's, Mother's Day…")}</p></div><div class="pb rv" style="--bg:#FFF0E6"><span class="pe" aria-hidden="true">📍</span><h3>${L("No sales en Google","You're not on Google")}</h3><p>${L("Te pongo en Google Maps y te hago tu página web, para que te encuentren cuando buscan cerca.","I put you on Google Maps and build your website so people find you nearby.")}</p></div></div><div class="wk rv"><div><h3>${L("Tus redes <em>activas los 7 días</em>","Your socials <em>active 7 days a week</em>")}</h3><p>${L("Lo dejo todo programado: un día un reel, otro una foto, otro una historia… y lo comparto en grupos de "+e(C.ciudad)+". Tú descansas y tu negocio sigue apareciendo.","I schedule everything: a reel one day, a photo the next, a story… and I share it in local groups. You rest and your business keeps showing up.")}</p></div><div class="dys"><div class="dy" style="--c:#00C9A0"><b>${L("L","M")}</b><span>${L("Reel","Reel")}</span></div><div class="dy" style="--c:#9B5DE5"><b>${L("M","T")}</b><span>${L("Historia","Story")}</span></div><div class="dy" style="--c:#FF5FA2"><b>${L("X","W")}</b><span>${L("Foto","Photo")}</span></div><div class="dy" style="--c:#3B82F6"><b>${L("J","T")}</b><span>${L("Grupos de la zona","Local groups")}</span></div><div class="dy" style="--c:#00C9A0"><b>${L("V","F")}</b><span>${L("Reel","Reel")}</span></div><div class="dy" style="--c:#FF5FA2"><b>${L("S","S")}</b><span>${L("Foto","Photo")}</span></div><div class="dy" style="--c:#E0B000"><b>${L("D","S")}</b><span>${L("Historia","Story")}</span></div></div></div></div></section>
 <section id="como" style="padding-top:40px"><div class="w">
  <div class="rv"><p class="eb">${L("Cómo trabajo","How it works")}</p><h2>${L("Tú no haces nada. <em>Yo me encargo.</em>","You relax. <em>I handle it.</em>")}</h2><p class="sub">${L("Un método sencillo para que tu negocio publique cada semana con estilo propio.","A simple method so your business posts every week with its own style.")}</p></div>
  <div class="steps">
-  <div class="st rv"><h3>${L("Te escucho","I listen")}</h3><p>${L("Una entrevista rápida: qué quieres vender más, tus colores y tu estilo.","A quick video call: what you want to sell more, your colors and your style.")}</p></div>
-  <div class="st rv"><h3>${L("Grabo en tu local","You film, I guide")}</h3><p>${L("Voy con mi equipo y grabo tus trabajos, tu local y tu equipo.","I send you a simple shot list and you film short clips with your phone.")}</p></div>
-  <div class="st rv"><h3>${L("Edito con tu estilo","I edit in your style")}</h3><p>${L("Reels con textos, miniaturas con tus colores y las fechas especiales de cada mes.","Reels with text, thumbnails in your colors and every special date of the month.")}</p></div>
-  <div class="st rv"><h3>${L("Publico por ti","I post for you")}</h3><p>${L("Con textos y hashtags pensados para que te encuentren en "+e(C.ciudad)+".","With captions and hashtags so local customers can find you.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#00A884;--bg:#E6FBF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 1 1 6 0"/></svg></span><h3>${L("Te escucho","I listen")}</h3><p>${L("Una entrevista rápida: qué quieres vender más, tus colores y tu estilo.","A quick video call: what you want to sell more, your colors and your style.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#E5487F;--bg:#FFEAF3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h3>${L("Grabo en tu local","You film, I guide")}</h3><p>${L("Voy con mi equipo y grabo tus trabajos, tu local y tu equipo.","I send you a simple shot list and you film short clips with your phone.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#C99700;--bg:#FFF6DD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span><h3>${L("Edito con tu estilo","I edit in your style")}</h3><p>${L("Reels con textos, miniaturas con tus colores y las fechas especiales de cada mes.","Reels with text, thumbnails in your colors and every special date of the month.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#E8742C;--bg:#FFF0E6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></span><h3>${L("Publico por ti","I post for you")}</h3><p>${L("En tu Facebook, Instagram y TikTok, con textos y hashtags para que te encuentren en "+e(C.ciudad)+".","On your Facebook, Instagram and TikTok, with captions and hashtags so local customers can find you.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#8B5CF6;--bg:#F3ECFD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></span><h3>${L("Tu logo, gratis","Your logo, free")}</h3><p>${L("Si tu negocio no tiene logo, te lo creo gratis al contratar cualquier paquete.","No logo yet? I design one for free with any package.")}</p></div>
  </div>
 </div></section>
 <section class="dark" id="precios"><div class="w">
@@ -347,22 +411,25 @@ document.getElementById("app").innerHTML=`
 </main>
 <dialog id="dlg" aria-labelledby="dlgT"><form class="fm" id="fm" novalidate>
  <button type="button" class="x" aria-label="${L("Cerrar","Close")}" id="dlgX">×</button>
- <h3 id="dlgT">${L("Tu primer reel, <em>gratis</em>","Your first reel, <em>free</em>")}</h3>
- <p class="sub">${L("Rellena esto en 1 minuto y te contesto por WhatsApp. Lo que no tengas, déjalo en blanco.","Fill this in about a minute and I'll reply on WhatsApp. Leave blank anything you don't have.")}</p>
+ <div class="fmh"><span class="gi" aria-hidden="true">🎁</span><h3 id="dlgT">${L("Tu primer reel, <em>gratis</em>","Your first reel, <em>free</em>")}</h3>
+ <p class="sub">${L("Rellena esto en 1 minuto y te contesto por WhatsApp. Lo que no tengas, déjalo en blanco.","Fill this in about a minute and I'll reply on WhatsApp. Leave blank anything you don't have.")}</p></div>
  <label>${L("Tu nombre","Your name")}<input name="dueno" required autocomplete="name" placeholder="${L("Ej: Carlos","E.g. Mike")}"></label>
  <label>${L("Nombre del negocio","Business name")}<input name="neg" required autocomplete="organization" placeholder="${L("Ej: Barbería El Corte","E.g. Fresh Cuts Barbershop")}"></label>
  <label>${L("Tipo de negocio","Type of business")}<select name="tipo" required><option value="">${L("Elige uno…","Choose one…")}</option>${SECT.slice(0,-1).map(s=>`<option>${e(T(s))}</option>`).join("")}<option>${L("Bar o restaurante","Bar or restaurant")}</option><option>${L("Tienda","Store")}</option><option>${L("Otro","Other")}</option></select></label>
- <label>${L("Dirección del local","Business address")}<input name="dir" autocomplete="street-address" placeholder="${L("Ej: Calle Menacho, 10","E.g. 123 Main Street")}"></label>
  <label>${L("Ciudad y país","City and country")}<input name="ciudad" required placeholder="${L("Ej: Badajoz, España","E.g. Miami, USA")}"></label>
+ <details class="opt"><summary>${L("Añadir más datos (opcional)","Add more details (optional)")}</summary><div class="optb">
+ <label>${L("Dirección del local","Business address")}<input name="dir" autocomplete="street-address" placeholder="${L("Ej: Calle Menacho, 10","E.g. 123 Main Street")}"></label>
  <label>${L("Teléfono del negocio","Business phone")}<input name="tel" type="tel" autocomplete="tel" placeholder="${L("Si es distinto de tu WhatsApp","If different from your WhatsApp")}"></label>
  <label>${L("Correo electrónico","Email")}<input name="mail" type="email" autocomplete="email" placeholder="${L("tucorreo@gmail.com","you@gmail.com")}"></label>
  <label>${L("Tu web o Instagram, si tienes","Your website or Instagram, if any")}<input name="web" placeholder="${L("Ej: @barberiaelcorte","E.g. @freshcuts")}"></label>
  <label>${L("¿Qué quieres vender más?","What do you want to sell more of?")}<input name="vender" placeholder="${L("Ej: degradados, manicura semipermanente…","E.g. fades, gel manicures…")}"></label>
- <div><p style="font-weight:700;font-size:14px;margin-bottom:6px">${L("¿Cómo prefieres que hablemos?","How would you like to talk?")}</p>
- <div class="seg" role="group" aria-label="${L("Forma de contacto","Contact method")}"><button type="button" data-v="${L("Llamada","Phone call")}" aria-pressed="true"><svg viewBox="0 0 24 24">${PH}</svg>${L("Llamada","Phone call")}</button><button type="button" data-v="${L("Videollamada","Video call")}" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>${L("Videollamada","Video call")}</button></div></div>
  <label>${L("¿Cuándo te viene bien?","When suits you best?")}<select name="hora"><option>${L("Por la mañana","Morning")}</option><option>${L("A mediodía","Midday")}</option><option>${L("Por la tarde","Afternoon")}</option><option>${L("Cualquier hora","Any time")}</option></select></label>
  <label>${L("¿Cómo me has conocido?","How did you find me?")}<select name="origen"><option value="">${L("Elige una opción…","Choose an option…")}</option>${[["Tarjeta","Business card"],["Instagram","Instagram"],["TikTok","TikTok"],["Facebook","Facebook"],["Google","Google"],["Me lo recomendó alguien","Someone recommended you"],["Pasé por tu negocio","You visited my business"],["Otro","Other"]].map(o=>`<option>${L(o[0],o[1])}</option>`).join("")}</select></label>
+ </div></details>
+ <div><p style="font-weight:700;font-size:14px;margin-bottom:6px">${L("¿Cómo prefieres que hablemos?","How would you like to talk?")}</p>
+ <div class="seg" role="group" aria-label="${L("Forma de contacto","Contact method")}"><button type="button" data-v="${L("Llamada","Phone call")}" aria-pressed="true"><svg viewBox="0 0 24 24">${PH}</svg>${L("Llamada","Phone call")}</button><button type="button" data-v="${L("Videollamada","Video call")}" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>${L("Videollamada","Video call")}</button></div></div>
  <label class="chk"><input type="checkbox" name="priv" required><span>${L(`Acepto que ${e(C.tuNombre)} use estos datos solo para contactarme sobre mi reel. Puedo pedir que los borre cuando quiera escribiendo a ${e(C.email)}.`,`I agree that ${e(C.tuNombre)} may use this information only to contact me about my reel. I can ask for it to be deleted at any time by writing to ${e(C.email)}.`)}</span></label>
+ <div class="fnote"><span aria-hidden="true">📸</span><p>${L("Al enviar, te pido <b>unas fotos o vídeos</b> de tu local y tus trabajos. Con eso preparo tu primer reel.","After sending, I'll ask for <b>a few photos or videos</b> of your place and your work. That's what I use for your first reel.")}</p></div>
  <p class="err" id="err" role="alert"></p>
  <button type="submit" class="btn ac send">${L("Enviar por WhatsApp →","Send on WhatsApp →")}</button>
 </form>
@@ -406,9 +473,9 @@ const cerrarS=()=>{const v=sscr.querySelector("video");if(v)v.pause();sdlg.close
 document.getElementById("sdlgX").onclick=cerrarS;sdlg.addEventListener("click",ev=>{if(ev.target===sdlg)cerrarS()});
 sdlg.addEventListener("close",()=>{const v=sscr.querySelector("video");if(v)v.pause()});
 document.querySelectorAll(".js-gift2").forEach(b=>b.onclick=()=>{cerrarS();dlg.showModal?dlg.showModal():dlg.setAttribute("open","")});
-document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=SD[i]||SD[8],nom=T(SECT[i]),vid=(C.sectoresVideo||[])[i];
+document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=SD[i]||SD[SD.length-1],nom=T(SECT[i]),vid=(C.sectoresVideo||[])[i];
  if(vid){sscr.classList.add("vid");sscr.style.background="#000";sscr.innerHTML=`<video src="${e(vid)}" playsinline webkit-playsinline controls autoplay muted loop></video>`}
- else{sscr.classList.remove("vid");sscr.style.background=`linear-gradient(170deg,#1a1d22,${d[2]})`;sscr.innerHTML=`<span class="tag">Reel · 25 s</span><div class="ov"><b>${e(isEN()?d[1]:d[0])}</b><i></i><span>${e(nom)} · ${e(city())}</span></div><div class="ui"><div></div><div></div><div></div></div><div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp","Book on WhatsApp")}</div>`}
+ else{sscr.classList.remove("vid");sscr.style.background=`linear-gradient(170deg,#1a1d22,${d[2]})`;sscr.innerHTML=`<span class="tag">Reel · 25 s</span><div class="ov"><b>${e(isEN()?d[1]:d[0])}</b><i></i><span class="nb">${e(SDN[i]||nom)}</span><span>${e((isEN()?SDTE[i]:SDT[i])||nom)} · ${e(city())}</span></div>`}
  document.getElementById("sdlL").textContent=L("Ejemplo de reel · ","Sample reel · ")+nom;
  sdlg.showModal?sdlg.showModal():sdlg.setAttribute("open","")});
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1}):null;
@@ -459,10 +526,10 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
   var en=(document.documentElement.lang||"").indexOf("en")===0,L=en?"en":"es";
   // Orden = prioridad. solo:"es" → solo en la web en español; solo:"en" → solo en inglés.
   var T=[
-    {k:"nochevieja",gar:1,ok:en_(d(12,29),d(12,31)),fx:["✨","🥂","🎉","🎊"],ico:"🥂",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo! Gracias por confiar en nosotros",en:"Happy New Year! Thanks for trusting us"},
-    {k:"anonuevo",gar:1,ok:en_(d(1,1),d(1,1)),fx:["✨","🎉","🎊"],ico:"🎉",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo!",en:"Happy New Year!"},
-    {k:"reyes",gar:1,solo:"es",ok:en_(d(1,2),d(1,6)),fx:["⭐","✨","👑","🎁"],ico:"👑",bg:"#3b1f6b",fg:"#ffd76a",es:"¡Felices Reyes! Aún llegas a tiempo para un regalo",en:""},
-    {k:"navidad",gar:1,ok:en_(d(12,1),d(12,28))||(L==="en"&&en_(d(1,2),d(1,6))),fx:["❄","❅","❆"],c:"#fff",ico:"🎄",bg:"#0f5132",fg:"#fff",es:"¡Felices fiestas! Reserva ya tu cita para Navidad",en:"Happy holidays! Book your holiday appointment now"},
+    {k:"nochevieja",gar:0,ok:en_(d(12,29),d(12,31)),fx:["✨","🥂","🎉","🎊"],ico:"🥂",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo! Gracias por confiar en nosotros",en:"Happy New Year! Thanks for trusting us"},
+    {k:"anonuevo",gar:0,ok:en_(d(1,1),d(1,1)),fx:["✨","🎉","🎊"],ico:"🎉",bg:"#111",fg:"#ffd76a",es:"¡Feliz Año Nuevo!",en:"Happy New Year!"},
+    {k:"reyes",gar:0,solo:"es",ok:en_(d(1,2),d(1,6)),fx:["⭐","✨","👑","🎁"],ico:"👑",bg:"#3b1f6b",fg:"#ffd76a",es:"¡Felices Reyes! Aún llegas a tiempo para un regalo",en:""},
+    {k:"navidad",gar:0,ok:en_(d(12,1),d(12,28))||(L==="en"&&en_(d(1,2),d(1,6))),fx:["❄","❅","❆"],c:"#fff",ico:"🎄",bg:"#0f5132",fg:"#fff",es:"¡Felices fiestas! Reserva ya tu cita para Navidad",en:"Happy holidays! Book your holiday appointment now"},
     {k:"rebajas",gar:3,gc:["#c8102e","#fff","#c8102e","#111"],solo:"es",ok:en_(d(1,7),d(1,31)),fx:["🏷️","🛍️"],ico:"🏷️",bg:"#c8102e",fg:"#fff",es:"¡Rebajas de enero! Pregunta por nuestras ofertas",en:""},
     {k:"valentin",gar:2,up:1,ok:en_(d(2,7),d(2,14)),fx:["❤","💕","💖","🌹","✨","💗"],ico:"💘",bg:"#b0124e",fg:"#fff",es:"San Valentín: regala algo especial",en:"Valentine's Day: give something special"},
     {k:"carnaval",gar:3,gc:["#e11d48","#f59e0b","#10b981","#3b82f6","#a855f7"],solo:"es",ok:en_(mas(carn,-5),carn),fx:["🎭","🎊","✨","🎉"],ico:"🎭",bg:"#5b2a86",fg:"#fff",es:"¡Feliz Carnaval!",en:""},
@@ -513,7 +580,7 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
         ps[q].style.opacity=on?"0":""}}requestAnimationFrame(loop)})()}
     var cerrada=false;try{cerrada=sessionStorage.getItem("tmp-"+t.k)==="1"}catch(e){}
     if(!cerrada){var b=document.createElement("div");b.className="tmp-bar";b.setAttribute("role","status");b.style.background=t.bg;b.style.color=t.fg;
-      var ic=document.createElement("b");ic.textContent=t.ico;var sp=document.createElement("span");sp.textContent=txt;
+      var ic=document.createElement("b");ic.textContent=t.ico;var sp=document.createElement("span");sp.textContent=txt;var txE=(C.temporadaTextos&&C.temporadaTextos[t.k])||t.en||t.es,txS=(C.temporadaTextos&&C.temporadaTextos[t.k])||t.es||t.en;try{new MutationObserver(function(){var ie=(document.documentElement.lang||"").indexOf("en")===0;sp.textContent=ie?txE:txS;xb.setAttribute("aria-label",ie?"Close":"Cerrar")}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
       var xb=document.createElement("button");xb.type="button";xb.setAttribute("aria-label",en?"Close":"Cerrar");xb.textContent="×";
       xb.onclick=function(){b.remove();try{sessionStorage.setItem("tmp-"+t.k,"1")}catch(e){}};
       b.appendChild(ic);b.appendChild(sp);b.appendChild(xb);document.body.appendChild(b)}
