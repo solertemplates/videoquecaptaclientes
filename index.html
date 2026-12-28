@@ -33,8 +33,10 @@ const CONFIG = {
   colorAcento: "#00F2B8",
   colorFondo:  "#FFFFFF",
 
-  sectores: ["Barberías","Peluquerías","Salones de uñas","Clínicas veterinarias","Centros de estética","Cafeterías","Talleres","Y más negocios de barrio"],
-  sectoresEN: ["Barbershops","Hair salons","Nail salons","Vet clinics","Beauty centers","Coffee shops","Auto repair shops","And more local businesses"],
+  sectores: ["Gimnasios","Salones de uñas","Barberías","Cafeterías","Peluquerías","Clínicas veterinarias","Centros de estética","Talleres","Y más negocios de barrio"],
+  sectoresEN: ["Gyms","Nail salons","Barbershops","Coffee shops","Hair salons","Vet clinics","Beauty centers","Auto repair shops","And more local businesses"],
+  // Vídeo de ejemplo de cada sector, en el mismo orden. Cuando tengas uno, sube el vídeo a GitHub y pon aquí su nombre, ej. "barberia.mp4"
+  sectoresVideo: ["gimnasio.mp4","unas.mp4","barberia.mp4","cafeteria.mp4","","","","",""],
 
   // Precios por semana, sin IVA
   paquetes: [
@@ -222,6 +224,18 @@ header .btn:hover{background:var(--t);color:#fff}
 .ex{background:#E9FBF6;border:1px solid #CDEFE5;color:var(--t)}
 .ex:nth-child(2){background:#FFF6DD;border-color:#F3E3B0}
 .ex:nth-child(3){background:#FDECF3;border-color:#F4CFE0}
+.hero h1{font-size:clamp(38px,5vw,68px);margin:14px 0 20px}
+.secs .sec{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:16px;border:1px solid var(--l);border-radius:999px;padding:10px 18px;background:#fff;color:var(--t);cursor:pointer;min-height:44px;transition:border-color .2s,transform .2s}
+.secs .sec svg{width:14px;height:14px;fill:var(--c,var(--a2))}
+.secs .sec{background:var(--bg,#fff);border-color:color-mix(in srgb,var(--c,#ccc) 35%,transparent)}.secs .sec:hover{border-color:var(--c)}
+.secs .sec:hover{border-color:var(--a);transform:translateY(-2px)}
+.secH{margin-top:12px;font-size:14px;color:var(--m)}
+.sdlg{margin:auto;border:0;background:transparent;padding:20px;overflow:visible;text-align:center;max-width:calc(100vw - 32px)}
+.sdlg::backdrop{background:rgba(10,10,10,.75);backdrop-filter:blur(4px)}
+.sph{transform:none;width:min(300px,70vw);max-height:72dvh;margin:0 auto}
+.sdl{color:#fff;margin:16px 0 12px;font-weight:600}
+.sx{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--t);font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.scr.vid::before{display:none}
 </style>
 </head>
 <body>
@@ -263,6 +277,7 @@ const ivaTxt=(n)=>isEN()?"":` + ${C.iva} % IVA`;
 const T=(o)=>isEN()&&o.en!=null?o.en:o.es;
 const city=()=>isEN()?"USA · Canada · Australia":C.ciudad;
 const PH='<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>';
+const SD=[["Hoy no se falla","No skipping today","#65A30D","#F0F8E6"],["Uñas que se notan","Nails that get noticed","#FF5FA2","#FFEAF3"],["Entra despeinado, sal galán","Walk in messy, walk out sharp","#00C9A0","#E6FBF6"],["El café que te alegra el día","The coffee that makes your day","#E5383B","#FDEAEA"],["Tu pelo, como lo soñabas","Your hair, the way you dreamed it","#9B5DE5","#F3ECFD"],["Tu mascota, en buenas manos","Your pet, in good hands","#FF8A3D","#FFF0E6"],["Mímate, te lo mereces","Treat yourself, you deserve it","#E0B000","#FFF8DC"],["Tu coche, como nuevo","Your car, like new","#3B82F6","#EAF2FE"],["Tu negocio, en vídeo","Your business, on video","#6B7076","#F1F3F4"]];
 const SECT=C.sectores.map((s,i)=>({es:s,en:C.sectoresEN[i]}));
 function render(){
 document.documentElement.lang=lang;
@@ -289,7 +304,7 @@ document.getElementById("app").innerHTML=`
   <div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp · "+e(C.ciudad),"Book on WhatsApp · Miami")}</div></div>
   <div class="float"><b>${L("Cada semana","Every week")}</b>${L("reels nuevos sin que muevas un dedo","new reels without lifting a finger")}</div></div>
 </div></div>
-<section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map(s=>`<span>${e(T(s))}</span>`).join("")}</div></div></section>
+<section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map((s,i)=>`<button type="button" class="sec" data-i="${i}" style="--c:${(SD[i]||SD[8])[2]};--bg:${(SD[i]||SD[8])[3]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${e(T(s))}</button>`).join("")}</div><p class="secH">${L("Toca un sector y mira un ejemplo","Tap a business type to see an example")}</p></div></section>
 <section id="como" style="padding-top:40px"><div class="w">
  <div class="rv"><p class="eb">${L("Cómo trabajo","How it works")}</p><h2>${L("Tú no haces nada. <em>Yo me encargo.</em>","You relax. <em>I handle it.</em>")}</h2><p class="sub">${L("Un método sencillo para que tu negocio publique cada semana con estilo propio.","A simple method so your business posts every week with its own style.")}</p></div>
  <div class="steps">
@@ -359,6 +374,7 @@ document.getElementById("app").innerHTML=`
  <button type="button" class="btn ac send" id="shareB" hidden>${L("Enviar mis fotos por WhatsApp →","Send my photos on WhatsApp →")}</button>
  <ol class="stp" id="manual"><li>${L("Abre el chat de WhatsApp que se acaba de crear conmigo.","Open the WhatsApp chat we just started.")}</li><li>${L('Toca el clip 📎 y luego "Fotos y vídeos".','Tap the clip 📎 and then "Photos & videos".')}</li><li>${L("Elige 3 a 10 fotos o vídeos y envíalos.","Pick 3 to 10 photos or videos and send them.")}</li></ol>
 </div></dialog>
+<dialog id="sdlg" class="sdlg" aria-label="Ejemplo"><button type="button" class="sx" id="sdlgX" aria-label="${L("Cerrar","Close")}">×</button><div class="phone sph"><div class="scr" id="sscr"></div></div><p class="sdl" id="sdlL"></p><button type="button" class="btn ac js-gift2">${L("Quiero uno así, gratis","I want one like this, free")}</button></dialog>
 <footer><div class="w"><span>© ${new Date().getFullYear()} ${e(C.marca)} · ${e(city())}</span><span>${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">Instagram</a>`:""}${C.instagram&&C.tiktok?" · ":""}${C.tiktok?`<a href="https://tiktok.com/@${e(C.tiktok)}">TikTok</a>`:""}</span></div></footer>
 <a class="wa" href="${wa(L("Hola, quiero información","Hi, I'd like some information"))}" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>`;
 bind();
@@ -382,6 +398,17 @@ fm.addEventListener("submit",ev=>{ev.preventDefault();const d=Object.fromEntries
   ?`Hi, I'm ${d.dueno.trim()} and I'd like my free first reel 🎁\n\n🏪 Business: ${d.neg.trim()}\n✂️ Type: ${d.tipo}${o("dir","🏠 Address")}\n📍 City: ${d.ciudad.trim()}${o("tel","☎️ Phone")}${o("mail","✉️ Email")}${o("web","🌐 Website/Instagram")}${o("vender","⭐ I want to sell more")}${o("origen","👀 Found you through")}\n📞 I prefer: ${via}\n🕐 Best time: ${d.hora.toLowerCase()}`
   :`Hola, soy ${d.dueno.trim()} y quiero mi primer reel gratis 🎁\n\n🏪 Negocio: ${d.neg.trim()}\n✂️ Tipo: ${d.tipo}${o("dir","🏠 Dirección")}\n📍 Ciudad: ${d.ciudad.trim()}${o("tel","☎️ Teléfono")}${o("mail","✉️ Correo")}${o("web","🌐 Web/Instagram")}${o("vender","⭐ Quiero vender más")}${o("origen","👀 Te conocí por")}\n📞 Prefiero: ${via}\n🕐 Mejor: ${d.hora.toLowerCase()}`;
  const w=window.open(wa(t),"_blank");if(!w)location.href=wa(t);fm.hidden=true;document.getElementById("paso2").hidden=false});
+
+const sdlg=document.getElementById("sdlg"),sscr=document.getElementById("sscr");
+const cerrarS=()=>{const v=sscr.querySelector("video");if(v)v.pause();sdlg.close()};
+document.getElementById("sdlgX").onclick=cerrarS;sdlg.addEventListener("click",ev=>{if(ev.target===sdlg)cerrarS()});
+sdlg.addEventListener("close",()=>{const v=sscr.querySelector("video");if(v)v.pause()});
+document.querySelectorAll(".js-gift2").forEach(b=>b.onclick=()=>{cerrarS();dlg.showModal?dlg.showModal():dlg.setAttribute("open","")});
+document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=SD[i]||SD[8],nom=T(SECT[i]),vid=(C.sectoresVideo||[])[i];
+ if(vid){sscr.classList.add("vid");sscr.style.background="#000";sscr.innerHTML=`<video src="${e(vid)}" playsinline controls autoplay muted loop style="width:100%;height:100%;object-fit:cover"></video>`}
+ else{sscr.classList.remove("vid");sscr.style.background=`linear-gradient(170deg,#1a1d22,${d[2]})`;sscr.innerHTML=`<span class="tag">Reel · 25 s</span><div class="ov"><b>${e(isEN()?d[1]:d[0])}</b><i></i><span>${e(nom)} · ${e(city())}</span></div><div class="ui"><div></div><div></div><div></div></div><div class="cap"><b>${L("@tunegocio","@yourbusiness")}</b>${L("Reserva por WhatsApp","Book on WhatsApp")}</div>`}
+ document.getElementById("sdlL").textContent=L("Ejemplo de reel · ","Sample reel · ")+nom;
+ sdlg.showModal?sdlg.showModal():sdlg.setAttribute("open","")});
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1}):null;
 document.querySelectorAll(".rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
 }
