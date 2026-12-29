@@ -342,51 +342,46 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:700px){.hero .ctas{flex-direction:column;align-items:stretch;gap:14px;text-align:center}.hero .ctas .btn{justify-content:center;width:100%}.hero .ctas .lnk{align-self:center}}
 .dy{overflow:hidden}.dy .hr{white-space:nowrap;max-width:100%}
 
-/* turquesa con filito negro desplazado (efecto 3D) */
-.btn.ac,.btn.js-gift,a.btn.sm,.asb,.seg button[aria-pressed=true],.btn.send{border:1.5px solid #0A0A0A!important;box-shadow:3px 3px 0 #0A0A0A!important}
-.btn.ac:active,.btn.js-gift:active,a.btn.sm:active,.asb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A!important}
-.final .btn.js-gift{box-shadow:3px 3px 0 rgba(255,255,255,.35)!important}
-.brand img{filter:drop-shadow(1.2px 1.2px 0 #0A0A0A)}
-img.hlogo,.hlogo img{filter:drop-shadow(2.5px 2.5px 0 #0A0A0A)}
 /* sonido del reel */
-.phone .snd{position:absolute;left:50%;transform:translateX(-50%);top:auto;bottom:22px;z-index:5;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;max-width:90%;padding:8px 13px;border-radius:999px;border:1.5px solid #0A0A0A;background:#fff;color:#0A0A0A;font:700 12px/1.1 inherit;font-family:inherit;box-shadow:3px 3px 0 #0A0A0A;cursor:pointer;animation:sndp 2.2s ease-in-out infinite}
+.phone .snd{position:absolute;left:50%;transform:translateX(-50%);top:auto;bottom:22px;z-index:5;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;max-width:90%;padding:8px 13px;border-radius:999px;border:1px solid #E6EAE9;background:#fff;color:#0A0A0A;font:700 12px/1.1 inherit;font-family:inherit;box-shadow:0 8px 18px -10px rgba(0,0,0,.5);cursor:pointer;animation:sndp 2.2s ease-in-out infinite}
 .phone .snd svg{flex:none;color:#00A884}
 .phone .snd[aria-pressed=true]{animation:none;background:#00F2B8}
 .phone .snd[aria-pressed=true] svg{color:#0A0A0A}
 @keyframes sndp{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 
-/* efecto 3D levantadito en todo: filito negro + sombra negra movida abajo a la derecha */
-.gift,.float,.pb,.wk,.st,.plan,.ex,.lg,.sec,.dy,.soc,.faq details,.chips button,.asm .msg:not(.u),.fm input,.fm select,.fm textarea,.btn:not(.ac):not(.js-gift):not(.sm){border:1.5px solid #0A0A0A!important}
-.gift,.pb,.wk,.st,.plan,.ex,.faq details{box-shadow:5px 5px 0 #0A0A0A!important}
-.float{box-shadow:4px 4px 0 #0A0A0A!important}
-.plan.hl{box-shadow:6px 6px 0 #0A0A0A!important;border-width:2px!important}
-.sec,.lg,.dy,.chips button,.asm .msg:not(.u),.soc,.btn:not(.ac):not(.js-gift):not(.sm){box-shadow:3px 3px 0 #0A0A0A!important}
-.dy{border-width:1.2px!important;box-shadow:2px 2px 0 #0A0A0A!important}
-.sec,.chips button,.btn{transition:transform .12s,box-shadow .12s}
-.sec:active,.chips button:active,.btn:not(.ac):not(.js-gift):not(.sm):active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #0A0A0A!important}
-.final{box-shadow:6px 6px 0 #00F2B8!important}
-.plan.hl{transform:none}
-.asp{border:1.5px solid #0A0A0A!important;box-shadow:6px 6px 0 #0A0A0A!important}
-.faq details{border-radius:16px!important;padding:4px 16px!important;margin:0 0 14px!important;background:#fff}
 
 /* logo con movimiento */
 img.hlogo{animation:lgmv 4s ease-in-out infinite;transform-origin:30% 60%}
-@keyframes lgmv{0%,100%{transform:translateY(0) rotate(0);filter:drop-shadow(2.5px 2.5px 0 #0A0A0A)}25%{transform:translateY(-6px) rotate(-1.5deg);filter:drop-shadow(4px 6px 0 #0A0A0A)}50%{transform:translateY(0) rotate(0) scale(1.03);filter:drop-shadow(2.5px 2.5px 0 #0A0A0A)}75%{transform:translateY(-4px) rotate(1.2deg);filter:drop-shadow(3.5px 5px 0 #0A0A0A)}}
+@keyframes lgmv{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-1.5deg)}50%{transform:translateY(0) scale(1.03)}75%{transform:translateY(-4px) rotate(1.2deg)}}
 .brand img{animation:lgb 3s ease-in-out infinite}
 @keyframes lgb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){img.hlogo,.brand img{animation:none}}
 
 /* felicitaciones suaves */
-.tmp-bar{background:#FFFFFF!important;color:#2A2E33!important;border:1.5px solid #0A0A0A!important;box-shadow:3px 3px 0 #0A0A0A!important;font:500 13px/1.35 inherit!important;font-family:inherit!important;padding:8px 6px 8px 12px!important;border-radius:14px!important;max-width:min(330px,calc(100vw - 110px))!important}
+.tmp-bar{background:#FFFFFF!important;color:#2A2E33!important;font:500 13px/1.35 inherit!important;font-family:inherit!important;padding:8px 6px 8px 12px!important;border-radius:14px!important;max-width:min(330px,calc(100vw - 110px))!important}
 .tmp-bar *{color:#2A2E33!important}
 .tmp-bar button{flex:0 0 30px!important;height:30px!important;background:#F1F3F4!important;color:#5B6168!important;font-size:16px!important;border-radius:9px!important}
 
 /* servicios bajo el titulo */
 .svc{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px}
-.svc li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border-radius:14px;background:var(--bg);border:1.5px solid #0A0A0A;box-shadow:3px 3px 0 #0A0A0A;text-align:center;min-width:0}
+.svc li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border-radius:14px;background:var(--bg);text-align:center;min-width:0}
 .svc i{color:var(--c);display:grid;place-items:center}
 .svc span{font-weight:700;font-size:13px;line-height:1.15;color:#0A0A0A}
 @media (min-width:900px){.svc{grid-template-columns:repeat(6,1fr);max-width:640px}}
+
+/* efecto levantadito suave (sin filito negro) */
+.gift,.float,.pb,.wk,.st,.plan,.ex,.sec,.dy,.chips button,.asm .msg:not(.u),.svc li{box-shadow:0 14px 30px -20px rgba(10,40,35,.45)!important}
+.sec,.chips button,.svc li{box-shadow:0 8px 18px -12px rgba(10,40,35,.45)!important}
+.dy{box-shadow:0 6px 14px -10px rgba(10,40,35,.5)!important}
+.btn.ac,.btn.js-gift,a.btn.sm,.asb,.btn.send{box-shadow:0 3px 0 #00B98D,0 12px 24px -14px rgba(0,120,95,.6)!important}
+.btn.ac:active,.btn.js-gift:active,a.btn.sm:active,.asb:active{transform:translateY(2px);box-shadow:0 1px 0 #00B98D!important}
+.final .btn.js-gift{box-shadow:0 3px 0 #00B98D!important}
+.brand img,img.hlogo{filter:drop-shadow(0 4px 6px rgba(0,120,95,.25))}
+.final{box-shadow:0 24px 50px -28px rgba(0,0,0,.55)!important}
+.asp{box-shadow:0 30px 70px -20px rgba(0,0,0,.45)!important}
+.tmp-bar{border:1px solid #E6EAE9!important;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)!important}
+.svc li{border:1px solid color-mix(in srgb,var(--c) 30%,transparent)!important}
+.phone .snd{border:1px solid #E6EAE9!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)!important}
 </style>
 </head>
 <body>
