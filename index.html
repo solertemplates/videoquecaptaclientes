@@ -26,6 +26,7 @@ const CONFIG = {
   ciudad: "Badajoz",
   telefono: "624 715 028",
   whatsapp: "34624715028",
+  facebook: "video.que.capta.clientes", // nombre de tu página de Facebook (lo que va después de facebook.com/)
   instagram: "video.que.capta.clientes",
   tiktok: "video.que.capta.clientes",
   email: "videoquecaptaclientes@gmail.com",
@@ -34,6 +35,7 @@ const CONFIG = {
   colorAcento: "#00F2B8",
   colorFondo:  "#FFFFFF",
 
+  horaPublicacion: "20:00", // hora a la que salen las publicaciones
   sectores: ["Gimnasios","Salones de uñas","Barberías","Cafeterías","Peluquerías","Clínicas veterinarias","Centros de estética","Talleres","Bodas","Eventos: cumpleaños y bautizos","Y más negocios de barrio"],
   sectoresEN: ["Gyms","Nail salons","Barbershops","Coffee shops","Hair salons","Vet clinics","Beauty centers","Auto repair shops","Weddings","Events: birthdays and christenings","And more local businesses"],
   // Vídeo de ejemplo de cada sector, en el mismo orden. Cuando tengas uno, sube el vídeo a GitHub y pon aquí su nombre, ej. "barberia.mp4"
@@ -300,6 +302,31 @@ html[lang^=en] .st::before{content:"Step " counter(s)}
 .hero .phone .scr{-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
 .hero .phone .tag{z-index:2}
 .ov .nb{display:block;font:800 20px/1.2 Manrope,sans-serif;margin-bottom:4px}
+.dys{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch}
+.dy{display:flex;flex-direction:column;justify-content:center;min-height:84px}
+.dy b{font-size:14px}.dy span{font-size:12.5px}
+@media(max-width:700px){.dys{grid-template-columns:1fr;gap:6px}.dy{flex-direction:row;justify-content:space-between;align-items:center;min-height:0;padding:12px 16px;text-align:left}.dy b{font-size:16px}.dy span{margin:0;font-size:15px}}
+.dys{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px}
+.dy{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px;min-height:0!important;padding:12px 2px!important;text-align:center!important}
+.dy b{font-size:13px!important}.dy i{font-style:normal;font-size:22px;line-height:1}
+.dy .tp{font-size:11.5px!important;margin:0!important;font-weight:700}
+.dy .sh{display:none}
+@media(max-width:700px){.dy .lg2{display:none}.dy .sh{display:inline}.dys{gap:4px}.dy{padding:10px 1px!important;border-radius:10px}.dy i{font-size:18px}.dy .tp{font-size:9.5px!important;letter-spacing:-.2px}}
+.dy .hr{font:700 11px "Space Grotesk",sans-serif;color:#6B7076;background:#fff;border-radius:999px;padding:2px 6px}
+.wk .hrn{margin-top:10px;font-size:15px;color:var(--t)}
+@media(max-width:700px){.dy .lg2{display:inline!important;font-size:8.6px;letter-spacing:-.3px}.dy .hr{font-size:9px;padding:1px 3px}}
+@media(max-width:700px){.wk{padding:18px 12px}.dys{gap:3px!important}.dy .lg2{font-size:9.4px}.dy .tp{font-size:10px!important}}
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.steps{grid-template-columns:1fr!important}}
+@media(max-width:700px){header .w{padding:0 18px;height:66px}header nav{gap:10px}header .btn.sm{padding:10px 16px;font-size:14px;margin-right:2px}.brand img{height:26px}}
+.final>*{min-width:0}.final p,.cinfo a,.cinfo span{overflow-wrap:anywhere}
+@media(max-width:700px){.final{grid-template-columns:minmax(0,1fr)!important;padding:32px 22px!important;border-radius:26px}.final h2{font-size:30px}.cinfo{font-size:14.5px}.cinfo a[href^="mailto"]{font-size:13.5px}}
+/* isla dinámica del iPhone */
+.phone::after{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:32%;max-width:110px;height:28px;border-radius:999px;background:#050505;z-index:4;box-shadow:inset -14px 0 0 -9px #1a2a3a}
+.phone .tag{top:62px!important}
 </style>
 </head>
 <body>
@@ -369,19 +396,20 @@ document.getElementById("app").innerHTML=`
   <div class="float"><b>${L("Cada semana","Every week")}</b>${L("reels nuevos sin que muevas un dedo","new reels without lifting a finger")}</div></div>
 </div></div>
 <section style="padding-top:60px"><div class="w rv"><p class="eb">${L("Trabajo con","I work with")}</p><div class="secs">${SECT.map((s,i)=>`<button type="button" class="sec" data-i="${i}" style="--c:${(SD[i]||SD[SD.length-1])[2]};--bg:${(SD[i]||SD[SD.length-1])[3]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${e(T(s))}</button>`).join("")}</div><p class="secH">${L("Toca un sector y mira un ejemplo","Tap a business type to see an example")}</p></div></section>
-<section id="problemas" style="padding-top:40px"><div class="w"><div class="rv"><p class="eb">${L("¿Te suena?","Sound familiar?")}</p><h2>${L("Tienes un buen negocio, pero <em>te faltan clientes</em>","You have a great business, but <em>you need more customers</em>")}</h2><p class="sub">${L("Esto es lo que te resuelvo:","Here's what I fix for you:")}</p></div><div class="pbs"><div class="pb rv" style="--bg:#E6FBF6"><span class="pe" aria-hidden="true">⏰</span><h3>${L("No tienes tiempo para las redes","No time for social media")}</h3><p>${L("Yo grabo, edito y publico por ti. Tú solo atiendes a tus clientes.","I film, edit and post for you. You just look after your customers.")}</p></div><div class="pb rv" style="--bg:#FFEAF3"><span class="pe" aria-hidden="true">👀</span><h3>${L("Publicas y nadie te ve","You post and nobody sees it")}</h3><p>${L("Hago reels pensados para que la gente de "+e(C.ciudad)+" te encuentre y entre por tu puerta.","I make reels designed so local people find you and walk in.")}</p></div><div class="pb rv" style="--bg:#FFF6DD"><span class="pe" aria-hidden="true">🤷</span><h3>${L("No sabes qué subir","You don't know what to post")}</h3><p>${L("Cada semana tienes contenido nuevo, y también para Navidad, San Valentín, el Día de la Madre…","Fresh content every week, plus Christmas, Valentine's, Mother's Day…")}</p></div><div class="pb rv" style="--bg:#FFF0E6"><span class="pe" aria-hidden="true">📍</span><h3>${L("No sales en Google","You're not on Google")}</h3><p>${L("Te pongo en Google Maps y te hago tu página web, para que te encuentren cuando buscan cerca.","I put you on Google Maps and build your website so people find you nearby.")}</p></div></div><div class="wk rv"><div><h3>${L("Tus redes <em>activas los 7 días</em>","Your socials <em>active 7 days a week</em>")}</h3><p>${L("Lo dejo todo programado: un día un reel, otro una foto, otro una historia… y lo comparto en grupos de "+e(C.ciudad)+". Tú descansas y tu negocio sigue apareciendo.","I schedule everything: a reel one day, a photo the next, a story… and I share it in local groups. You rest and your business keeps showing up.")}</p></div><div class="dys"><div class="dy" style="--c:#00C9A0"><b>${L("L","M")}</b><span>${L("Reel","Reel")}</span></div><div class="dy" style="--c:#9B5DE5"><b>${L("M","T")}</b><span>${L("Historia","Story")}</span></div><div class="dy" style="--c:#FF5FA2"><b>${L("X","W")}</b><span>${L("Foto","Photo")}</span></div><div class="dy" style="--c:#3B82F6"><b>${L("J","T")}</b><span>${L("Grupos de la zona","Local groups")}</span></div><div class="dy" style="--c:#00C9A0"><b>${L("V","F")}</b><span>${L("Reel","Reel")}</span></div><div class="dy" style="--c:#FF5FA2"><b>${L("S","S")}</b><span>${L("Foto","Photo")}</span></div><div class="dy" style="--c:#E0B000"><b>${L("D","S")}</b><span>${L("Historia","Story")}</span></div></div></div></div></section>
+<section id="problemas" style="padding-top:40px"><div class="w"><div class="rv"><p class="eb">${L("¿Te suena?","Sound familiar?")}</p><h2>${L("Tienes un buen negocio, pero <em>te faltan clientes</em>","You have a great business, but <em>you need more customers</em>")}</h2><p class="sub">${L("Esto es lo que te resuelvo:","Here's what I fix for you:")}</p></div><div class="pbs"><div class="pb rv" style="--bg:#E6FBF6"><span class="pe" aria-hidden="true">⏰</span><h3>${L("No tienes tiempo para las redes","No time for social media")}</h3><p>${L("Yo grabo, edito y publico por ti. Tú solo atiendes a tus clientes.","I film, edit and post for you. You just look after your customers.")}</p></div><div class="pb rv" style="--bg:#FFEAF3"><span class="pe" aria-hidden="true">👀</span><h3>${L("Publicas y nadie te ve","You post and nobody sees it")}</h3><p>${L("Hago reels pensados para que la gente de "+e(C.ciudad)+" te encuentre y entre por tu puerta.","I make reels designed so local people find you and walk in.")}</p></div><div class="pb rv" style="--bg:#FFF6DD"><span class="pe" aria-hidden="true">🤷</span><h3>${L("No sabes qué subir","You don't know what to post")}</h3><p>${L("Cada semana tienes contenido nuevo, y también para los días especiales del año.","Fresh content every week, plus all the special days of the year.")}</p></div><div class="pb rv" style="--bg:#FFF0E6"><span class="pe" aria-hidden="true">📍</span><h3>${L("No sales en Google","You're not on Google")}</h3><p>${L("Te pongo en Google Maps y te hago tu página web, para que te encuentren cuando buscan cerca.","I put you on Google Maps and build your website so people find you nearby.")}</p></div></div><div class="wk rv"><div><h3>${L("Tus redes <em>activas los 7 días</em>","Your socials <em>active 7 days a week</em>")}</h3><p>${L("Yo programo tus publicaciones para toda la semana. Así tu negocio aparece todos los días, aunque tú estés trabajando o descansando.","I schedule your posts for the whole week. Your business shows up every day, even while you work or rest.")}</p><p class="hrn">🕗 ${L("Cada día a las <b>"+e(C.horaPublicacion||"20:00")+"</b>, o a la hora que tú elijas.","Every day at <b>"+e(C.horaPublicacion||"20:00")+"</b>, or at the time you choose.")}</p></div><div class="dys"><div class="dy" style="--c:#00C9A0"><b><span class="lg2">${L("Lunes","Mon")}</span></b><i aria-hidden="true">🎬</i><span class="tp">${L("Reel","Reel")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#9B5DE5"><b><span class="lg2">${L("Martes","Tue")}</span></b><i aria-hidden="true">⭕</i><span class="tp">${L("Historia","Story")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#FF5FA2"><b><span class="lg2">${L("Miércoles","Wed")}</span></b><i aria-hidden="true">📸</i><span class="tp">${L("Foto","Photo")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#3B82F6"><b><span class="lg2">${L("Jueves","Thu")}</span></b><i aria-hidden="true">🔁</i><span class="tp">${L("Compartir","Share")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#00C9A0"><b><span class="lg2">${L("Viernes","Fri")}</span></b><i aria-hidden="true">🎬</i><span class="tp">${L("Reel","Reel")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#FF5FA2"><b><span class="lg2">${L("Sábado","Sat")}</span></b><i aria-hidden="true">📸</i><span class="tp">${L("Foto","Photo")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div><div class="dy" style="--c:#E0B000"><b><span class="lg2">${L("Domingo","Sun")}</span></b><i aria-hidden="true">⭕</i><span class="tp">${L("Historia","Story")}</span><span class="hr">${e(C.horaPublicacion||"20:00")}</span></div></div></div></div></div></div></section>
 <section id="como" style="padding-top:40px"><div class="w">
- <div class="rv"><p class="eb">${L("Cómo trabajo","How it works")}</p><h2>${L("Tú no haces nada. <em>Yo me encargo.</em>","You relax. <em>I handle it.</em>")}</h2><p class="sub">${L("Un método sencillo para que tu negocio publique cada semana con estilo propio.","A simple method so your business posts every week with its own style.")}</p></div>
+ <div class="rv"><p class="eb">${L("Cómo trabajo","How it works")}</p><h2>${L("Tú no haces nada. <em>Yo me encargo.</em>","You relax. <em>I handle it.</em>")}</h2><p class="sub">${L("Un método sencillo para que tu negocio publique cada semana con estilo propio. Tú solo das el visto bueno.","A simple method so your business posts every week with its own style. You just give the thumbs up.")}</p></div>
  <div class="steps">
-  <div class="st rv"><span class="sti" style="--c:#00A884;--bg:#E6FBF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 1 1 6 0"/></svg></span><h3>${L("Te escucho","I listen")}</h3><p>${L("Una entrevista rápida: qué quieres vender más, tus colores y tu estilo.","A quick video call: what you want to sell more, your colors and your style.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#00A884;--bg:#E6FBF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 1 1 6 0"/></svg></span><h3>${L("Te escucho","I listen")}</h3><p>${L("Una entrevista rápida: qué quieres vender más, tus colores, tu tipo de letra y tu estilo.","A quick video call: what you want to sell more, your colors and your style.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#1877F2;--bg:#EAF2FE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>${L("Pongo a punto tus redes","I set up your socials")}</h3><p>${L("Si no las tienes, te las creo. Si ya las tienes, te arreglo la foto de perfil, la descripción y todo lo demás.","No accounts yet? I create them. Already have them? I fix your profile photo, bio and the rest.")}</p></div>
   <div class="st rv"><span class="sti" style="--c:#E5487F;--bg:#FFEAF3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h3>${L("Grabo en tu local","You film, I guide")}</h3><p>${L("Voy con mi equipo y grabo tus trabajos, tu local y tu equipo.","I send you a simple shot list and you film short clips with your phone.")}</p></div>
-  <div class="st rv"><span class="sti" style="--c:#C99700;--bg:#FFF6DD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span><h3>${L("Edito con tu estilo","I edit in your style")}</h3><p>${L("Reels con textos, miniaturas con tus colores y las fechas especiales de cada mes.","Reels with text, thumbnails in your colors and every special date of the month.")}</p></div>
+  <div class="st rv"><span class="sti" style="--c:#C99700;--bg:#FFF6DD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span><h3>${L("Edito con tu estilo","I edit in your style")}</h3><p>${L("Reels con textos y miniaturas con tus colores y tu tipo de letra, también para los días especiales.","Reels with text and thumbnails in your colors and fonts, plus the special days.")}</p></div>
   <div class="st rv"><span class="sti" style="--c:#E8742C;--bg:#FFF0E6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></span><h3>${L("Publico por ti","I post for you")}</h3><p>${L("En tu Facebook, Instagram y TikTok, con textos y hashtags para que te encuentren en "+e(C.ciudad)+".","On your Facebook, Instagram and TikTok, with captions and hashtags so local customers can find you.")}</p></div>
   <div class="st rv"><span class="sti" style="--c:#8B5CF6;--bg:#F3ECFD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></span><h3>${L("Tu logo, gratis","Your logo, free")}</h3><p>${L("Si tu negocio no tiene logo, te lo creo gratis al contratar cualquier paquete.","No logo yet? I design one for free with any package.")}</p></div>
  </div>
 </div></section>
 <section class="dark" id="precios"><div class="w">
- <div class="rv"><p class="eb">${L("Precios claros","Simple pricing")}</p><h2>${L("Paquetes <em>por semana</em>","Weekly <em>plans</em>")}</h2><p class="sub">${L("En una red social: Instagram, TikTok o Facebook. Pagas por semana, sin sorpresas.","On one platform: Instagram, TikTok or Facebook. Pay weekly, no surprises.")}</p></div>
+ <div class="rv"><p class="eb">${L("Precios claros","Simple pricing")}</p><h2>${L("Paquetes <em>por semana</em>","Weekly <em>plans</em>")}</h2><p class="sub">${L("En una red social: Facebook, Instagram o TikTok. Pagas por semana, sin sorpresas.","On one platform: Facebook, Instagram or TikTok. Pay weekly, no surprises.")}</p></div>
  <div class="plans">${C.paquetes.map(p=>`<div class="plan rv${p.destacado?" hl":""}"><div><p class="nt">${e(T({es:p.nota,en:p.notaEN}))}</p><h3>${e(T({es:p.nombre,en:p.nombreEN}))}</h3></div>
   <div><div class="pr">${money(p.precio)}<small> ${L("/semana","/week")}</small></div><p class="iva">${isEN()?`USD · about ${money(p.precio*4)} a month`:`+ ${C.iva} % IVA (${con(p.precio)}) · unos ${money(p.precio*4)} al mes`}</p></div>
   <ul><li>${p.reels} ${L("reels a la semana","reels a week")}</li><li>${p.fotos} ${L("fotos a la semana","photos a week")}</li><li>${L("Miniatura con tu estilo en cada reel","A custom thumbnail for every reel")}</li><li>${L("Textos y hashtags para cada publicación","Captions and hashtags for every post")}</li><li>${L("Fechas especiales: Navidad, Día de la Madre, Feria…","Special dates: Christmas, Mother's Day, Black Friday…")}</li></ul>
@@ -444,7 +472,7 @@ document.getElementById("app").innerHTML=`
  <ol class="stp" id="manual"><li>${L("Abre el chat de WhatsApp que se acaba de crear conmigo.","Open the WhatsApp chat we just started.")}</li><li>${L('Toca el clip 📎 y luego "Fotos y vídeos".','Tap the clip 📎 and then "Photos & videos".')}</li><li>${L("Elige 3 a 10 fotos o vídeos y envíalos.","Pick 3 to 10 photos or videos and send them.")}</li></ol>
 </div></dialog>
 <dialog id="sdlg" class="sdlg" aria-label="Ejemplo"><button type="button" class="sx" id="sdlgX" aria-label="${L("Cerrar","Close")}">×</button><div class="phone sph"><div class="scr" id="sscr"></div></div><p class="sdl" id="sdlL"></p><button type="button" class="btn ac js-gift2">${L("Quiero uno así, gratis","I want one like this, free")}</button></dialog>
-<footer><div class="w"><span>© ${new Date().getFullYear()} ${e(C.marca)} · ${e(city())}</span><span>${C.instagram?`<a href="https://instagram.com/${e(C.instagram)}">Instagram</a>`:""}${C.instagram&&C.tiktok?" · ":""}${C.tiktok?`<a href="https://tiktok.com/@${e(C.tiktok)}">TikTok</a>`:""}</span></div></footer>
+<footer><div class="w"><span>© ${new Date().getFullYear()} ${e(C.marca)} · ${e(city())}</span><span>${[C.facebook&&`<a href="https://facebook.com/${e(C.facebook)}">Facebook</a>`,C.instagram&&`<a href="https://instagram.com/${e(C.instagram)}">Instagram</a>`,C.tiktok&&`<a href="https://tiktok.com/@${e(C.tiktok)}">TikTok</a>`].filter(Boolean).join(" · ")}</span></div></footer>
 <a class="wa" href="${wa(L("Hola, quiero información","Hi, I'd like some information"))}" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>`;
 bind();
 }
@@ -589,5 +617,86 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
 })();
 </script>
 <!-- ===== FIN MODO TEMPORADA ===== -->
+<!-- ===== Asistente de preguntas (sin coste, responde con los datos del CONFIG) ===== -->
+<style>
+.asb{position:fixed;right:20px;bottom:90px;z-index:31;height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--t);color:#fff;font:700 15px Manrope,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);cursor:pointer}
+.asb i{font-style:normal;font-size:22px}
+.asb .dot{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px rgba(0,242,184,.3)}
+.asp{position:fixed;right:16px;bottom:16px;z-index:62;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));background:#fff;border-radius:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;border:1px solid #E6EAE9}
+.asp[hidden]{display:none!important}
+.ash{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#E6FBF6,#F3FFFB 60%,#FFF6DD);border-bottom:1px solid #E6EAE9}
+.ash .av{width:42px;height:42px;border-radius:50%;background:var(--t);display:grid;place-items:center;flex:0 0 42px}
+.ash .av img{width:30px}
+.ash b{display:block;font-size:16px}.ash small{color:#4A4F55;font-size:13px}
+.ash button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--a2);font-size:24px;cursor:pointer}
+.asm{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#FAFBFB}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-line}
+.msg.b{background:#fff;border:1px solid #E6EAE9;border-bottom-left-radius:6px;align-self:flex-start}
+.msg.u{background:var(--t);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg a.go{display:inline-flex;margin-top:8px;background:#25d366;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px Manrope,sans-serif;border:1px solid #CDEFE5;background:#E6FBF6;color:var(--t);border-radius:999px;padding:8px 12px;cursor:pointer}
+.asf{display:flex;gap:8px;padding:12px;border-top:1px solid #E6EAE9;background:#fff}
+.asf input{flex:1;min-width:0;font:400 16px Manrope,sans-serif;border:1.5px solid #E3E7E6;background:#F4F6F6;border-radius:999px;padding:10px 14px}
+.asf input:focus{outline:none;border-color:var(--a);background:#fff}
+.asf #asMic.on{background:#FFEAF3!important;box-shadow:0 0 0 3px rgba(255,95,162,.35)}
+.ash #asV.off{opacity:.45}
+.asf button{width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:var(--t);font-size:18px;cursor:pointer;flex:0 0 44px}
+@media(max-width:560px){.asb span,.asb .dot{display:none}.asb{padding:0;width:52px;justify-content:center;bottom:88px}}
+</style>
+<button type="button" class="asb" id="asb"><i aria-hidden="true">💬</i><span id="asbT">Pregúntame</span><em class="dot" aria-hidden="true"></em></button>
+<div class="asp" id="asp" hidden role="dialog" aria-labelledby="asT">
+ <div class="ash"><span class="av"><img id="asLogo" alt=""></span><div><b id="asT">Asistente VQC</b><small id="asS">Te contesto al momento</small></div><button type="button" id="asV" aria-label="Voz" title="Voz" style="margin-left:auto;font-size:18px">🔊</button><button type="button" id="asX" aria-label="Cerrar" style="margin-left:6px">×</button></div>
+ <div class="asm" id="asm" aria-live="polite"></div>
+ <form class="asf" id="asf"><button type="button" id="asMic" aria-label="Hablar" style="background:#F4F6F6;color:var(--t)">🎤</button><input id="asi" autocomplete="off" placeholder="Escribe tu pregunta…"><button type="submit" aria-label="Enviar">➤</button></form>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},en=function(){return (document.documentElement.lang||"").indexOf("en")===0},T=function(a,b){return en()?b:a};
+var P=CONFIG.paquetes,mult=(CONFIG.extranjero&&CONFIG.extranjero.multiplicador)||2;
+function eur(n){return en()?"$"+(n*mult):n+" €"}
+function iva(){return en()?"":" + IVA"}
+function waL(t){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t)}
+var R=[
+ {k:["precio","cuesta","cuanto","cuánto","tarifa","paquete","plan","price","cost","how much","plan"],q:["💶 Precios","💶 Prices"],a:function(){return T("Tengo 3 paquetes por semana:\n","I have 3 weekly packages:\n")+P.map(function(p){return "• "+(en()?p.nombreEN:p.nombre)+": "+eur(p.precio)+T("/semana","/week")+iva()+" — "+p.reels+T(" reels y "," reels and ")+p.fotos+T(" fotos"," photos")}).join("\n")+T("\n\nPagas por semana, sin permanencia.","\n\nPay weekly, no contract.")}},
+ {k:["gratis","regalo","free","prueba","probar","trial"],q:["🎁 Reel gratis","🎁 Free reel"],a:function(){return T("¡Sí! Tu primer reel es gratis y sin compromiso. Y si tu negocio no tiene logo, te lo hago gratis al contratar un paquete.","Yes! Your first reel is free, no strings attached. And if you don't have a logo, I'll make one free with any package.")},wa:true},
+ {k:["como trabaj","cómo trabaj","proceso","pasos","funciona","how does","how it","process","work"],q:["🛠️ Cómo trabajo","🛠️ How it works"],a:function(){return T("1. Te escucho: qué quieres vender, tus colores y tu estilo.\n2. Pongo a punto tus redes.\n3. Grabo en tu local.\n4. Edito con tu estilo.\n5. Publico por ti, cada día a las "+(CONFIG.horaPublicacion||"20:00")+".\nTú solo das el visto bueno.","1. I listen: what you want to sell, your colors and style.\n2. I set up your socials.\n3. You film short clips (I guide you).\n4. I edit in your style.\n5. I post for you every day.\nYou just give the thumbs up.")}},
+ {k:["web","pagina","página","website","site"],q:["🌐 Página web","🌐 Website"],a:function(){return T("Te hago tu página web por "+eur(CONFIG.web.crear)+iva()+", una sola vez, con botón de WhatsApp, precios, fotos y mapa. Mantenimiento: "+eur(CONFIG.web.semana)+"/semana"+iva()+".","I build your website for "+eur(CONFIG.web.crear)+", one time, with a WhatsApp button, prices, photos and map. Upkeep: "+eur(CONFIG.web.semana)+"/week.")}},
+ {k:["google","maps","mapa","ficha","aparecer"],q:["📍 Google Maps","📍 Google Maps"],a:function(){return T("Te creo o arreglo tu ficha de Google Maps por "+eur(CONFIG.google.crear)+iva()+", una vez. Así te encuentran cuando buscan un negocio como el tuyo cerca.","I create or fix your Google Maps listing for "+eur(CONFIG.google.crear)+", one time, so people nearby find you.")}},
+ {k:["red","facebook","instagram","tiktok","social","dias","días","semana","week"],q:["📱 Redes","📱 Socials"],a:function(){return T("Trabajo con Facebook, Instagram y TikTok. Dejo todo programado para que tus redes estén activas los 7 días: reels, fotos, historias… cada día a las "+(CONFIG.horaPublicacion||"20:00")+" o a la hora que elijas.","I work with Facebook, Instagram and TikTok. I schedule everything so your socials are active 7 days a week: reels, photos, stories…")}},
+ {k:["logo"],a:function(){return T("Si tu negocio no tiene logo, te lo diseño gratis al contratar cualquier paquete.","No logo yet? I design one for free with any package.")}},
+ {k:["boda","bautizo","cumple","evento","wedding","birthday","event","christening"],a:function(){return T("¡Sí! También grabo bodas, bautizos, cumpleaños y eventos. Escríbeme y te cuento precios para tu fecha.","Yes! I also film weddings, christenings, birthdays and events. Message me for a quote for your date.")},wa:true},
+ {k:["donde","dónde","zona","ciudad","badajoz","where","area","fuera"],a:function(){return T("Estoy en "+CONFIG.ciudad+" y voy a tu local. Si estás fuera, también trabajamos a distancia: me mandas los vídeos y yo hago el resto.","I work remotely with businesses in the USA, Canada and Australia: you send me the clips and I do the rest.")}},
+ {k:["pago","pagar","bizum","transferencia","pay","payment"],a:function(){return T("Se paga por semana. Te digo las formas de pago por WhatsApp.","You pay weekly. I'll share payment options on WhatsApp.")},wa:true},
+ {k:["tiempo","cuando","cuándo","resultado","rápido","when","results","fast"],a:function(){return T("Empiezas a publicar desde la primera semana. Los clientes nuevos suelen llegar cuando las redes llevan unas semanas activas cada día.","You start posting from week one. New customers usually come once your socials have been active daily for a few weeks.")}},
+ {k:["hola","buenas","hello","hi","hey"],a:function(){return T("¡Hola! 👋 ¿En qué te ayudo? Puedes preguntarme por precios, el reel gratis o cómo trabajo.","Hi! 👋 How can I help? Ask me about prices, the free reel or how I work.")}},
+ {k:["hablar","humano","persona","llamar","whatsapp","contacto","talk","call","human","contact"],q:["💬 Hablar con René","💬 Talk to René"],a:function(){return T("¡Claro! Escríbeme por WhatsApp y te contesto yo en persona.","Sure! Message me on WhatsApp and I'll reply personally.")},wa:true}
+];
+var started=false;
+var voz=true;try{voz=localStorage.getItem("vqc-voz")!=="0"}catch(e){}
+function hablar(t){if(!voz||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[•\u2190-\u2BFF\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF]/g,""));u.lang=en()?"en-US":"es-ES";var vs=speechSynthesis.getVoices(),pref=vs.filter(function(v){return v.lang&&v.lang.indexOf(en()?"en":"es-ES")===0});if(!pref.length&&!en())pref=vs.filter(function(v){return v.lang&&v.lang.indexOf("es")===0});var good=pref.filter(function(v){return /premium|enhanced|mejorad|natural|google|jorge|m[oó]nica|paulina|siri/i.test(v.name)});u.voice=(good[0]||pref[0])||null;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+function add(t,who,waBtn){if(who==="b")hablar(t);var d=document.createElement("div");d.className="msg "+who;d.textContent=t;if(waBtn){var a=document.createElement("a");a.className="go";a.href=waL(T("Hola, vengo de la web y quiero información","Hi, I come from your website and want info"));a.target="_blank";a.rel="noopener";a.textContent=T("Escribir por WhatsApp →","Message on WhatsApp →");d.appendChild(document.createElement("br"));d.appendChild(a)}$("asm").appendChild(d);$("asm").scrollTop=1e6}
+function chips(){var c=document.createElement("div");c.className="chips";R.filter(function(r){return r.q}).forEach(function(r){var b=document.createElement("button");b.type="button";b.textContent=T(r.q[0],r.q[1]);b.onclick=function(){add(b.textContent,"u");reply(r)};c.appendChild(b)});$("asm").appendChild(c);$("asm").scrollTop=1e6}
+function reply(r){setTimeout(function(){add(r.a(),"b",r.wa);},350)}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function answer(q){var n=norm(q),best=null;R.forEach(function(r){if(!best&&r.k.some(function(k){return n.indexOf(norm(k))>-1}))best=r});
+ if(best)reply(best);else setTimeout(function(){add(T("Buena pregunta. Esa prefiero contestártela yo en persona: escríbeme y te respondo enseguida.","Good question! I'd rather answer that one personally: message me and I'll reply soon."),"b",true)},350)}
+function texts(){$("asbT").textContent=T("Pregúntame","Ask me");$("asT").textContent=T("Asistente VQC","VQC assistant");$("asS").textContent=T("Te contesto al momento","Instant answers");$("asi").placeholder=T("Escribe tu pregunta…","Type your question…");$("asX").setAttribute("aria-label",T("Cerrar","Close"))}
+function open(){$("asp").hidden=false;$("asb").hidden=true;if(!started){started=true;add(T("¡Hola! 👋 Soy el asistente de "+CONFIG.tuNombre+". Pregúntame lo que quieras o toca una opción:","Hi! 👋 I'm "+CONFIG.tuNombre+"'s assistant. Ask me anything or tap an option:"),"b");chips()}setTimeout(function(){if(innerWidth>700)$("asi").focus()},50)}
+function close(){$("asp").hidden=true;$("asb").hidden=false}
+$("asLogo").src=(typeof LOGO_CLARO!=="undefined")?LOGO_CLARO:CONFIG.logo;$("asLogo").style.filter="brightness(0) invert(1)";
+$("asb").onclick=open;$("asX").onclick=function(){try{speechSynthesis.cancel()}catch(e){}close()};
+function vozUI(){$("asV").textContent=voz?"🔊":"🔇";$("asV").classList.toggle("off",!voz);$("asV").setAttribute("aria-label",voz?T("Quitar voz","Mute voice"):T("Poner voz","Turn on voice"))}
+$("asV").onclick=function(){voz=!voz;try{localStorage.setItem("vqc-voz",voz?"1":"0")}catch(e){}if(!voz)try{speechSynthesis.cancel()}catch(e){};vozUI()};vozUI();
+if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}}else{$("asV").hidden=true}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+if(!SR){$("asMic").hidden=true}else{$("asMic").onclick=function(){if(rec){rec.stop();return}try{speechSynthesis.cancel()}catch(e){}rec=new SR();rec.lang=en()?"en-US":"es-ES";rec.interimResults=true;$("asMic").classList.add("on");
+ rec.onresult=function(ev){var t="";for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$("asi").value=t;if(ev.results[ev.results.length-1].isFinal){var v=t.trim();if(v){add(v,"u");$("asi").value="";answer(v)}}};
+ rec.onend=rec.onerror=function(){$("asMic").classList.remove("on");rec=null};rec.start()}}
+$("asf").onsubmit=function(ev){ev.preventDefault();var v=$("asi").value.trim();if(!v)return;add(v,"u");$("asi").value="";answer(v)};
+texts();new MutationObserver(function(){texts();if(started){$("asm").innerHTML="";started=false;if(!$("asp").hidden)open()}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+</script>
+
 </body>
 </html>
